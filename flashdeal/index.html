@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlashDeal — Lijuan Tang</title>
+<meta name="description" content="Flash-sale backend in Java 21: Redis Lua admission control, RabbitMQ delivery, and a virtual-thread deadlock found under load.">
+<link rel="canonical" href="https://lijuantang94.github.io/flashdeal/">
+<meta property="og:type" content="article"><meta property="og:title" content="FlashDeal — Lijuan Tang"><meta property="og:description" content="Flash-sale backend in Java 21: Redis Lua admission control, RabbitMQ delivery, and a virtual-thread deadlock found under load.">
+<meta property="og:url" content="https://lijuantang94.github.io/flashdeal/"><meta property="og:image" content="https://lijuantang94.github.io/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>main code{overflow-wrap:anywhere}.lab h2{font-weight:600;font-size:21px;line-height:1.3;margin:0 0 4px}</style>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<nav class="site" aria-label="Site"><a class="home" href="../">Lijuan Tang</a><span class="links"><a href="../#work">Work</a><a href="../sglang/">Open source</a><a href="../paper/">Research</a><a href="../experience/">Experience</a><a href="mailto:lijuantang.swe@gmail.com">Email</a></span></nav>
+<main id="main">
+<header class="page-head"><p class="kicker"><a href="../#work">Work</a> / 01</p>
+<h1>FlashDeal: a flash-sale backend</h1>
+<p class="dek">A deadlock that showed up at 20K/s offered load, and what it took to find it.</p>
+<p class="meta">Java 21 · Spring Boot · Redis Lua · RabbitMQ · MySQL · Nginx · k6</p>
+</header>
+<figure class="page-fig fig wide"><svg viewBox="0 0 960 240" role="img" aria-label="FlashDeal architecture: k6 load through Nginx to three app replicas, Redis Lua reservation gate, RabbitMQ to a consumer and MySQL, with a dead-letter queue"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="ahd"/></marker></defs><rect class="box" x="16" y="96" width="104" height="48" rx="2"/><text x="68.0" y="116.0" text-anchor="middle">k6</text><text class="sub" x="68.0" y="130.0" text-anchor="middle">10K/s offered</text><rect class="box" x="150" y="96" width="96" height="48" rx="2"/><text x="198.0" y="124.0" text-anchor="middle">Nginx</text><rect class="box" x="282" y="40" width="124" height="44" rx="2"/><text x="344.0" y="58.0" text-anchor="middle">app 1</text><text class="sub" x="344.0" y="72.0" text-anchor="middle">1 CPU · Java 21</text><line class="ln" x1="246" y1="120" x2="280" y2="62" marker-end="url(#ah)"/><rect class="box" x="282" y="96" width="124" height="44" rx="2"/><text x="344.0" y="114.0" text-anchor="middle">app 2</text><text class="sub" x="344.0" y="128.0" text-anchor="middle">1 CPU · Java 21</text><line class="ln" x1="246" y1="120" x2="280" y2="118" marker-end="url(#ah)"/><rect class="box" x="282" y="152" width="124" height="44" rx="2"/><text x="344.0" y="170.0" text-anchor="middle">app 3</text><text class="sub" x="344.0" y="184.0" text-anchor="middle">1 CPU · Java 21</text><line class="ln" x1="246" y1="120" x2="280" y2="174" marker-end="url(#ah)"/><line class="ln" x1="120" y1="120" x2="148" y2="120" marker-end="url(#ah)"/><rect class="box" x="452" y="36" width="150" height="48" rx="2"/><text x="527.0" y="56.0" text-anchor="middle">Redis · Lua</text><text class="sub" x="527.0" y="70.0" text-anchor="middle">reserve stock, atomic</text><rect class="box acc" x="452" y="132" width="150" height="48" rx="2"/><text x="527.0" y="152.0" text-anchor="middle">RabbitMQ</text><text class="sub" x="527.0" y="166.0" text-anchor="middle">confirms · retry</text><line class="ln" x1="406" y1="62" x2="428" y2="62"/><line class="ln" x1="406" y1="118" x2="428" y2="118"/><line class="ln" x1="406" y1="174" x2="428" y2="174"/><line class="ln" x1="428" y1="60" x2="428" y2="174"/><line class="ln" x1="428" y1="60" x2="450" y2="60" marker-end="url(#ah)"/><line class="ln" x1="428" y1="156" x2="450" y2="156" marker-end="url(#ah)"/><rect class="box" x="652" y="132" width="118" height="48" rx="2"/><text x="711.0" y="152.0" text-anchor="middle">consumer</text><text class="sub" x="711.0" y="166.0" text-anchor="middle">Lua CAS</text><rect class="box" x="820" y="132" width="120" height="48" rx="2"/><text x="880.0" y="152.0" text-anchor="middle">MySQL</text><text class="sub" x="880.0" y="166.0" text-anchor="middle">orders</text><rect class="box dash" x="652" y="200" width="118" height="30" rx="2"/><text x="711.0" y="219.0" text-anchor="middle">DLQ</text><line class="ln" x1="602" y1="156" x2="650" y2="156" marker-end="url(#ah)"/><line class="ln" x1="770" y1="156" x2="818" y2="156" marker-end="url(#ah)"/><line class="ln dash" x1="711" y1="180" x2="711" y2="198" marker-end="url(#ah)"/><line class="ln acc" x1="527" y1="128" x2="527" y2="100"/><text class="tag" x="535" y="112">channel pool · the deadlock</text></svg><figcaption>Request path. Each app replica is capped at one CPU; the deadlock lived in the app’s RabbitMQ channel pool.</figcaption></figure>
+
+
+  <div class="stats">
+   <div><div class="big">0 / 1,000</div><div class="cap">units oversold, every run that drained<sup>1</sup></div></div>
+   <div><div class="big">0 lost</div><div class="cap">orders across 22 reconciled runs<sup>1</sup></div></div>
+   <div><div class="big">1.9K → 3.4K</div><div class="cap">iterations/s, 1 → 3 CPU-capped replicas; seckill p95 3.1–3.5 s → 1.2–11.6 ms<sup>2</sup></div></div>
+  </div>
+  <p class="notes"><sup>1</sup> Reconciled means k6-accepted orders equal rows persisted in MySQL, and sold + remaining = 1,000. The three runs that froze (below) are not counted; their dead-letter queue was empty and the backlog was intact. <sup>2</sup> Offered load ramped 1K → 10K iterations/s, one CPU per app replica behind Nginx, Apple M4 Pro, two runs per setup: 1,877 / 1,834 vs 3,510 / 3,356 iterations/s, p95 3.12 s / 3.49 s vs 1.16 ms / 11.6 ms. This is a scale-out result, not a code speed-up: one replica on one core saturates, and k6 dropped 139K / 146K offered iterations, about a third. One iteration is a token request plus a seckill request, and after the first 1,000 reservations most requests take the cheaper sold-out path, so this is admission-control throughput, not orders per second. The load generator shares the machine with the app.</p>
+
+  <div class="lab" role="group" aria-label="Interactive illustration of carrier-thread pinning">
+   <div>
+    <p class="label">Try it</p>
+    <h2>Up to 256 carriers, one RabbitMQ channel pool</h2>
+    <p class="hint">Each square is a carrier thread the JDK 21 scheduler can add, up to its cap of 256. Drag the load up until the channel pool runs dry, then turn on the fix.</p>
+    <div id="grid" aria-hidden="true"></div>
+    <div class="legend"><span><i style="background:var(--idle)"></i>not in use</span><span><i style="background:var(--ink)"></i>running</span><span><i style="background:var(--accent)"></i>pinned in BlockingCell.get</span></div>
+   </div>
+   <div class="ctl">
+    <label for="load">Offered load: <b id="lv">8K</b>/s</label>
+    <input id="load" type="range" min="1" max="20" value="8" aria-valuetext="8K iterations per second">
+    <button id="fix" aria-pressed="false">Bounded channel cache: off</button>
+    <div class="read" aria-live="polite"><b id="pinned">0 / 256</b>carriers pinned<br><span id="st" class="state ok">draining</span></div>
+   </div>
+   <p class="cap">An illustration, not a replay. Only 20K/s was measured: 3 of 6 virtual-thread runs hung, and the dump of one had exactly 256 virtual threads parked in <code>BlockingCell.get</code>. With the fix the same test passed 4 of 4. Loads in between were not tested, so where pinning starts and how few carriers run with the fix on are drawn, not measured.</p>
+  </div>
+
+  <h2>How it was found</h2>
+  <div class="cols">
+   <ol class="steps">
+    <li>At 20K/s offered load with one CPU per replica, 3 of 6 virtual-thread runs froze for good. Endpoints stopped answering and the consumer stopped acking. The dead-letter queue stayed empty and the backlog was intact, so nothing was lost, but nothing moved. Platform threads never froze.</li>
+    <li>A thread dump that includes virtual threads showed exactly 256 parked in amqp-client's <code>BlockingCell.get</code>, with 321 more queued behind them. Under burst load the channel cache (default 25) had run dry, so each request opened a new channel.</li>
+    <li>amqp-client waits for <code>channel.open-ok</code> with <code>synchronized</code> + <code>Object.wait()</code>. On JDK 21 that pins the virtual thread to its carrier, and the scheduler adds carriers to compensate, up to its cap of 256. Each replica had one CPU; 256 is the cap, not the core count. The reply needs the shared connection socket, and its write lock was held by a virtual thread that was runnable but had no free carrier. Deadlock.</li>
+    <li>Fix: <code>cache.channel.size: 64</code> with <code>checkout-timeout: 1s</code> makes the cache a hard limit. Excess publishers wait on a <code>Semaphore</code>, which unmounts cleanly, so concurrent <code>channel.open</code> calls stay far below the cap. The same 20K/s test then passed 4 of 4 runs with sold + remaining = 1,000. JDK 24+ (JEP 491) removes <code>synchronized</code> pinning and is the longer-term fix.</li>
+   </ol>
+   <ul class="plain">
+    <li><b>Admission control.</b> A Redis Lua script is the reservation gate: checking and reserving stock happen in one atomic step.</li>
+    <li><b>Delivery.</b> RabbitMQ publisher confirms with retry-to-DLQ.</li>
+    <li><b>The race I had to close.</b> A publish can time out and still land. Before the fix, compensation returned the unit to Redis while the consumer still created the order. Now both sides go through one atomic Lua compare-and-set on the order state, and compensation only fires from <code>RESERVED</code>, so exactly one side wins. Two tests cover both orderings: <code>timedOutPublishThatArrivesAfterCompensationIsDropped</code> and <code>timedOutPublishTheConsumerAlreadyClaimedIsAccepted</code>. Both failed before the change.</li>
+    <li><b>Scale-out.</b> Three CPU-capped replicas behind Nginx with Snowflake IDs. The reconciliation query reads the worker id back out of each order id, which shows the replicas minted non-colliding ids.</li>
+   </ul>
+  </div>
+  <p class="links"><a href="https://github.com/LijuanTang94/flashdeal">Source →</a><a href="https://github.com/LijuanTang94/flashdeal#measured-results">README: measured results &amp; raw load-test output</a><a href="https://github.com/LijuanTang94/flashdeal/commit/933f933">The fix (933f933)</a><a href="https://github.com/LijuanTang94/flashdeal/commit/24460a1">The race fix (24460a1)</a></p>
+<nav class="pager" aria-label="More work"><a href="../">← Home</a><a href="../sglang/">SGLang contributions →</a></nav>
+</main>
+<footer><span>© 2026 Lijuan Tang · Seattle</span><span><a href="mailto:lijuantang.swe@gmail.com">lijuantang.swe@gmail.com</a> · <a href="https://github.com/LijuanTang94">GitHub</a> · <a href="https://www.linkedin.com/in/lijuantang">LinkedIn</a></span></footer>
+</div>
+<script>
+const g=document.getElementById('grid'),cells=[];
+for(let i=0;i<256;i++){const c=document.createElement('i');g.appendChild(c);cells.push(c)}
+const load=document.getElementById('load'),fix=document.getElementById('fix'),st=document.getElementById('st');
+let fixed=false;
+// Drawn shape, not measured: pinning onset at 12K and fixed-state carrier counts are illustrative.
+function draw(){
+ const L=+load.value;document.getElementById('lv').textContent=L+'K';
+ load.setAttribute('aria-valuetext',L+'K iterations per second');
+ const base=Math.max(1,Math.round(L/2));
+ const pin=(!fixed&&L>=12)?Math.min(256,Math.round((L-11)/9*256)):0;
+ const busy=pin>=256?0:base;
+ cells.forEach((c,i)=>{c.className=i<pin?'pin':(i<pin+busy?'busy':'')});
+ document.getElementById('pinned').textContent=pin+' / 256';
+ if(pin>=256){st.textContent='hung: backlog stuck';st.className='state bad'}
+ else if(pin>0){st.textContent='slowing: carriers pinning';st.className='state bad'}
+ else{st.textContent='draining';st.className='state ok'}
+}
+load.oninput=draw;
+fix.onclick=()=>{fixed=!fixed;fix.classList.toggle('on',fixed);fix.setAttribute('aria-pressed',fixed);fix.textContent='Bounded channel cache: '+(fixed?'on':'off');draw()};
+draw();
+</script>
+</body></html>

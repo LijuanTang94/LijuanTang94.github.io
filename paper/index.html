@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Measuring the serving stack — Lijuan Tang</title>
+<meta name="description" content="REALM @ EMNLP 2026 paper on serving-layer confounds in local tool-use evaluation.">
+<link rel="canonical" href="https://lijuantang94.github.io/paper/">
+<meta property="og:type" content="article"><meta property="og:title" content="Measuring the serving stack — Lijuan Tang"><meta property="og:description" content="REALM @ EMNLP 2026 paper on serving-layer confounds in local tool-use evaluation.">
+<meta property="og:url" content="https://lijuantang94.github.io/paper/"><meta property="og:image" content="https://lijuantang94.github.io/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.result{max-width:560px}
+.result th{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:left;padding:0 12px 8px 0;vertical-align:bottom}
+.result td.n,.result th.n{text-align:right;font-family:var(--mono);font-size:15px;white-space:nowrap}
+.result td.n b{font-weight:600;color:var(--accent)}
+pre.bib{font:400 13px/1.55 var(--mono);background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:14px 16px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+pre.bib code{font:inherit;background:none;border:0;border-radius:0;padding:0}
+</style>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<nav class="site" aria-label="Site"><a class="home" href="../">Lijuan Tang</a><span class="links"><a href="../#work">Work</a><a href="../sglang/">Open source</a><a href="../paper/" aria-current="page">Research</a><a href="../experience/">Experience</a><a href="mailto:lijuantang.swe@gmail.com">Email</a></span></nav>
+<main id="main">
+<header class="page-head"><p class="kicker"><a href="../#work">Work</a> / 03</p>
+<h1>Measuring the <em>serving stack</em> instead of the model</h1>
+<p class="dek">Hidden confounds in local tool-use evaluation. REALM workshop @ EMNLP 2026.</p>
+<p class="meta">Lijuan Tang (first author), Yuemeng Zheng · Archival paper, poster presentation</p>
+</header>
+<figure class="page-fig fig"><svg viewBox="0 0 480 240" role="img" aria-label="Protocol fidelity for Qwen2.5-Coder sizes: native 0, 38, 23, 59, 60 percent; with hint 35, 58, 82, 89, 80 percent"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="ahd"/></marker></defs><line class="grid" x1="44" y1="186.0" x2="470" y2="186.0"/><text class="sub" x="36" y="190.0" text-anchor="end">0%</text><line class="grid" x1="44" y1="106.0" x2="470" y2="106.0"/><text class="sub" x="36" y="110.0" text-anchor="end">50%</text><line class="grid" x1="44" y1="26.0" x2="470" y2="26.0"/><text class="sub" x="36" y="30.0" text-anchor="end">100%</text><rect class="bar" x="58" y="186.0" width="26" height="1"/><rect class="bar acc" x="88" y="130.0" width="26" height="56.0"/><text class="sub" x="86" y="202" text-anchor="middle">0.5B</text><rect class="bar" x="142" y="125.2" width="26" height="60.8"/><rect class="bar acc" x="172" y="93.2" width="26" height="92.8"/><text class="sub" x="170" y="202" text-anchor="middle">1.5B</text><rect class="bar" x="226" y="149.2" width="26" height="36.8"/><rect class="bar acc" x="256" y="54.80000000000001" width="26" height="131.2"/><text class="sub" x="254" y="202" text-anchor="middle">3B</text><rect class="bar" x="310" y="91.6" width="26" height="94.4"/><rect class="bar acc" x="340" y="43.599999999999994" width="26" height="142.4"/><text class="sub" x="338" y="202" text-anchor="middle">7B</text><rect class="bar" x="394" y="90.0" width="26" height="96.0"/><rect class="bar acc" x="424" y="58.0" width="26" height="128.0"/><text class="sub" x="422" y="202" text-anchor="middle">14B</text><rect class="bar" x="44" y="212" width="10" height="10"/><text class="sub" x="60" y="221">native tool channel</text><rect class="bar acc" x="214" y="212" width="10" height="10"/><text class="sub" x="230" y="221">native + plain-text hint</text></svg><figcaption>Protocol fidelity by model size: Qwen2.5-Coder on Ollama 0.30.8, per-seed mean over 8 task instances. Same data as the table below.</figcaption></figure>
+
+
+  <div class="cols">
+   <div class="prose">
+    <p>Ollama, llama.cpp, vLLM and SGLang handle the same tool-call request differently. Ollama rejects the request for some models (Phi-3, Gemma-3) with HTTP 400 before the model runs, and the benchmark harness logged that as an ordinary turn with no tool call, so the model was scored 0%. The same weights run fine on llama.cpp; vLLM refuses the request unless launched with tool-parsing flags, and SGLang accepts it but returns the call as plain text unless a parser is set.</p>
+    <p>The study patches an open-source coding-agent benchmark (LOCA-bench) to switch between serving conditions, labels every model turn by outcome, and probes the four stacks with the same request. For anyone running agent evals, the takeaway is that a low or zero tool-call rate can be the server's policy, not the model's ability: pin the stack and version, log serving failures separately from model failures, and report per-run rates with intervals.</p>
+   </div>
+   <ul class="plain">
+    <li><b>Authors</b> Lijuan Tang, Yuemeng Zheng (Northeastern University, Seattle)</li>
+    <li><b>Venue</b> REALM @ EMNLP 2026, archival, poster. ACL Anthology <span class="mono" style="font-size:14px">2026.realm-1.7</span></li>
+    <li><b>Stacks</b> Ollama 0.30.8, llama.cpp, vLLM, SGLang</li>
+    <li><b>Reproducible</b> patch, configs, analysis scripts and per-run CSVs are public</li>
+   </ul>
+  </div>
+
+  <h2>Main result</h2>
+  <div class="prose">
+   <p>The paper measures <b>protocol fidelity</b>: the share of the model's turns that are a valid call to a tool that exists in the schema. Rejected requests and non-responses are excluded and reported separately. Keeping the native tool channel but adding a plain-text tool list and call format to the prompt raised fidelity for every Qwen2.5-Coder size. Qwen 3B went from 23% to 82%.</p>
+  </div>
+  <table class="result">
+   <thead><tr><th>Qwen2.5-Coder</th><th class="n">Native</th><th class="n">Native + hint</th></tr></thead>
+   <tbody>
+    <tr><td>0.5B</td><td class="n">0%</td><td class="n"><b>35%</b></td></tr>
+    <tr><td>1.5B</td><td class="n">38%</td><td class="n"><b>58%</b></td></tr>
+    <tr><td>3B</td><td class="n">23%</td><td class="n"><b>82%</b></td></tr>
+    <tr><td>7B</td><td class="n">59%</td><td class="n"><b>89%</b></td></tr>
+    <tr><td>14B</td><td class="n">60%</td><td class="n"><b>80%</b></td></tr>
+   </tbody>
+  </table>
+  <p class="notes">Per-seed mean fidelity over 8 task instances on the paper's aggregation task, Ollama 0.30.8. The hint does not help every model: Llama-3.2, which has real native tool-call support, reached 82% with native + hint but dropped to 44% when the native channel was removed. Phi-3 and Gemma-3 were rejected on every native request, so their native fidelity is undefined, not 0%.</p>
+
+  <h2>Cite</h2>
+<pre class="bib"><code>@inproceedings{tang-zheng-2026-measuring,
+    title = "Measuring the Serving Stack Instead of the Model: Hidden Confounds in Local Tool-Use Evaluation",
+    author = "Tang, Lijuan  and
+      Zheng, Yuemeng",
+    editor = "Kamalloo, Ehsan  and
+      Gontier, Nicolas  and
+      Rozanov, Nikolai  and
+      Hashemzadeh, Maryam  and
+      Arora, Akhil",
+    booktitle = "Proceedings of the Second Workshop for {RE}search on Agent Language Models ({REALM} 2026)",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.realm-1.7/",
+    doi = "10.18653/2026.realm-1.7",
+    pages = "86--94",
+    ISBN = "979-8-89176-485-9"
+}</code></pre>
+
+  <p class="links"><a class="primary" href="https://aclanthology.org/2026.realm-1.7/">Paper (ACL Anthology) →</a><a href="https://arxiv.org/abs/2609.26693">arXiv</a><a href="https://github.com/LijuanTang94/serving-confound-repo">Code</a><a href="https://huggingface.co/datasets/SandyTang/serving-confound-results">Dataset</a></p>
+<nav class="pager" aria-label="More work"><a href="../sglang/">← SGLang contributions</a><a href="../expense/">Expense Approval →</a></nav>
+</main>
+<footer><span>© 2026 Lijuan Tang · Seattle</span><span><a href="mailto:lijuantang.swe@gmail.com">lijuantang.swe@gmail.com</a> · <a href="https://github.com/LijuanTang94">GitHub</a> · <a href="https://www.linkedin.com/in/lijuantang">LinkedIn</a></span></footer>
+</div>
+</body></html>

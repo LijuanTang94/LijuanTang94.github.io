@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experience — Lijuan Tang</title>
+<meta name="description" content="Internship, education and skills of Lijuan Tang, New Grad 2027 backend engineer.">
+<link rel="canonical" href="https://lijuantang94.github.io/experience/">
+<meta property="og:type" content="article"><meta property="og:title" content="Experience — Lijuan Tang"><meta property="og:description" content="Internship, education and skills of Lijuan Tang, New Grad 2027 backend engineer.">
+<meta property="og:url" content="https://lijuantang94.github.io/experience/"><meta property="og:image" content="https://lijuantang94.github.io/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.block{margin-top:24px}
+.block h3{margin:0 0 4px}
+.block .meta{margin-bottom:14px}
+.block .prose{margin:0 0 14px}
+.stack{font:400 13px/1.6 var(--mono);color:var(--mute);margin:14px 0 0}
+.stack b{font-weight:500;color:var(--ink)}
+dl.skills{margin:0}
+dl.skills div{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--rule)}
+dl.skills div:last-child{border-bottom:1px solid var(--rule)}
+dl.skills.block,.timeline.block{margin-top:6px}
+dl.skills div:first-child,.timeline.block li:first-child{border-top:0}
+dl.skills dt{font:500 12px/1.9 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+dl.skills dd{margin:0;font-size:17px}
+@media(max-width:820px){dl.skills div{grid-template-columns:1fr;gap:2px}}
+</style>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<nav class="site" aria-label="Site"><a class="home" href="../">Lijuan Tang</a><span class="links"><a href="../#work">Work</a><a href="../sglang/">Open source</a><a href="../paper/">Research</a><a href="../experience/" aria-current="page">Experience</a><a href="mailto:lijuantang.swe@gmail.com">Email</a></span></nav>
+<main id="main">
+<header class="page-head"><p class="kicker">About</p>
+<h1>Experience</h1>
+<p class="dek">One internship, one degree, the tools I use, and how it all lines up in time.</p>
+<p class="meta">Available February 2027 · Seattle · open to relocation</p>
+</header>
+
+<section id="internship" aria-labelledby="intern-h">
+ <div class="section-head"><h2 id="intern-h">Internship</h2><span class="label">2025 · Sep–Dec</span></div>
+ <div class="block">
+  <h3>Software Development Engineer Intern · Crewasis.AI</h3>
+  <p class="meta">Sep 2025 – Dec 2025 · New York, NY</p>
+  <p class="prose">An AI/ML startup. I worked on its internal production ML portal, the tool managers and data scientists use to run and review client ML projects.</p>
+  <ul class="plain">
+   <li>Built <b>role-scoped REST endpoints</b> in Django REST Framework, authenticated with Auth0 (RS256 tokens checked against JWKS), and the React/TypeScript views on top of them. Managers see org-wide data; data scientists see only their own.</li>
+   <li>Wrote the <b>"active project" rule as a database aggregate annotation</b> (Django compiles it to SQL <code>HAVING</code>), so the project listing is a single query with pagination done in the database.</li>
+   <li>Added the <b>transcript fallback</b> to the ingest step of the team's S3 → Lambda pipeline: when a record has no transcript, its text comes from the title and description instead. I also pinned the missing runtime dependency versions in the function's Lambda layer. The pipeline itself was built and run by the team.</li>
+   <li>Turned a daily progress table that was being built by hand into a <b>one-click CSV export</b>.</li>
+  </ul>
+  <p class="stack"><b>Stack</b> · Python · Django REST Framework · PostgreSQL · Auth0 · React · TypeScript · AWS S3 · AWS Lambda</p>
+ </div>
+</section>
+
+<section id="education" aria-labelledby="edu-h">
+ <div class="section-head"><h2 id="edu-h">Education</h2><span class="label">2024 – 2026</span></div>
+ <div class="block">
+  <h3>M.S., Computer Software Engineering · Northeastern University</h3>
+  <p class="meta">Sep 2024 – Dec 2026 · Seattle, WA · GPA 4.0 / 4.0</p>
+  <p class="stack"><b>Coursework</b> · Data Structures and Algorithms · Object-Oriented Design · Network Structures &amp; Cloud Computing · Data Engineering for AI · Generative AI Theory &amp; Practice · Full-Stack Web Development</p>
+ </div>
+</section>
+
+<section id="skills" aria-labelledby="skills-h">
+ <div class="section-head"><h2 id="skills-h">Skills</h2><span class="label">5 groups</span></div>
+ <dl class="skills block">
+  <div><dt>Languages</dt><dd>Java · Python · TypeScript · JavaScript · SQL · Bash</dd></div>
+  <div><dt>Frameworks &amp; APIs</dt><dd>Spring Boot · FastAPI · Django REST Framework · React · Next.js · Node.js · REST API design</dd></div>
+  <div><dt>Data &amp; Messaging</dt><dd>PostgreSQL · MySQL · Redis · pgvector · Elasticsearch · Kafka · RabbitMQ</dd></div>
+  <div><dt>Cloud &amp; Infra</dt><dd>AWS (S3, Lambda, SQS, RDS) · Terraform · Docker · CI/CD · Git · Linux</dd></div>
+  <div><dt>Testing</dt><dd>JUnit · pytest · Testcontainers · k6 load testing</dd></div>
+ </dl>
+</section>
+
+<section id="timeline" aria-labelledby="time-h">
+ <div class="section-head"><h2 id="time-h">Timeline</h2><span class="label">Most recent first</span></div>
+ <ul class="timeline block">
+  <li><span class="when">2026 · Dec</span><div><b>M.S. complete</b>, Northeastern University. Available from February 2027.</div></li>
+  <li><span class="when">2026</span><div><b>Paper at REALM @ EMNLP 2026</b> with Yuemeng Zheng, on measuring the serving stack instead of the model. <a href="../paper/">Paper, code, data</a></div></li>
+  <li><span class="when">2026 · Jun–Jul</span><div><b>Six merged PRs in SGLang</b>, on the Apple Silicon / MLX backend. <a href="../sglang/">See the PRs</a></div></li>
+  <li><span class="when">2025 · Sep–Dec</span><div><b>SDE intern, Crewasis.AI</b>. Role-scoped endpoints and views in a production ML portal. <a href="#internship">Details</a></div></li>
+  <li><span class="when">2024 · Sep</span><div><b>Started the M.S.</b> in Computer Software Engineering at Northeastern University, Seattle.</div></li>
+ </ul>
+</section>
+
+<nav class="pager" aria-label="More work"><a href="../careplan/">← CarePlan RAG</a><a href="../">Home →</a></nav>
+</main>
+<footer><span>© 2026 Lijuan Tang · Seattle</span><span><a href="mailto:lijuantang.swe@gmail.com">lijuantang.swe@gmail.com</a> · <a href="https://github.com/LijuanTang94">GitHub</a> · <a href="https://www.linkedin.com/in/lijuantang">LinkedIn</a></span></footer>
+</div>
+</body></html>

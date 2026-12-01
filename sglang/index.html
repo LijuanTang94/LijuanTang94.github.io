@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SGLang contributions — Lijuan Tang</title>
+<meta name="description" content="Six merged pull requests in SGLang, an open-source LLM serving engine, on its Apple Silicon / MLX backend.">
+<link rel="canonical" href="https://lijuantang94.github.io/sglang/">
+<meta property="og:type" content="article"><meta property="og:title" content="SGLang contributions — Lijuan Tang"><meta property="og:description" content="Six merged pull requests in SGLang, an open-source LLM serving engine, on its Apple Silicon / MLX backend.">
+<meta property="og:url" content="https://lijuantang94.github.io/sglang/"><meta property="og:image" content="https://lijuantang94.github.io/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>main table td b{font-weight:600}</style>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<nav class="site" aria-label="Site"><a class="home" href="../">Lijuan Tang</a><span class="links"><a href="../#work">Work</a><a href="../sglang/" aria-current="page">Open source</a><a href="../paper/">Research</a><a href="../experience/">Experience</a><a href="mailto:lijuantang.swe@gmail.com">Email</a></span></nav>
+<main id="main">
+<header class="page-head"><p class="kicker"><a href="../#work">Work</a> / 02</p>
+<h1>Six merged PRs in SGLang</h1>
+<p class="dek">Process lifecycle, profiling and scheduler correctness on the Apple Silicon / MLX backend.</p>
+<p class="meta">Python · MLX / Metal · multiprocessing · pytest · Jun–Jul 2026</p>
+</header>
+<figure class="page-fig fig"><svg viewBox="0 0 480 240" role="img" aria-label="SGLang fix: four worker processes watch the parent with kqueue and are killed when it exits"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="ahd"/></marker></defs><rect class="box acc" x="165" y="22" width="150" height="46" rx="2"/><text x="240.0" y="41.0" text-anchor="middle">engine</text><text class="sub" x="240.0" y="55.0" text-anchor="middle">parent process</text><g class="x"><line x1="300" y1="14" x2="318" y2="32"/><line x1="318" y1="14" x2="300" y2="32"/></g><text class="tag" x="326" y="28">exits</text><line class="ln acc" x1="62" y1="148" x2="240" y2="70" stroke-dasharray="3 3"/><rect class="box dash" x="6" y="150" width="112" height="44" rx="2"/><text x="62.0" y="176.0" text-anchor="middle">scheduler</text><line class="ln acc" x1="180" y1="148" x2="240" y2="70" stroke-dasharray="3 3"/><rect class="box dash" x="124" y="150" width="112" height="44" rx="2"/><text x="180.0" y="176.0" text-anchor="middle">detokenizer</text><line class="ln acc" x1="298" y1="148" x2="240" y2="70" stroke-dasharray="3 3"/><rect class="box dash" x="242" y="150" width="112" height="44" rx="2"/><text x="298.0" y="168.0" text-anchor="middle">DP</text><text class="sub" x="298.0" y="182.0" text-anchor="middle">controller</text><line class="ln acc" x1="416" y1="148" x2="240" y2="70" stroke-dasharray="3 3"/><rect class="box dash" x="360" y="150" width="112" height="44" rx="2"/><text x="416.0" y="168.0" text-anchor="middle">tokenizer</text><text class="sub" x="416.0" y="182.0" text-anchor="middle">router</text><text class="sub halo" x="240" y="114" text-anchor="middle">kqueue EVFILT_PROC · NOTE_EXIT</text><text class="sub" x="240" y="222" text-anchor="middle">each worker gets SIGKILL when the parent exits</text></svg><figcaption>Every worker process watches its parent with kqueue and is killed when the parent exits. Before #27190 they were reparented to PID 1 and kept running.</figcaption></figure>
+
+
+  <blockquote><b>The one worth reading: #27190.</b> On Linux, SGLang's worker subprocesses use <code>PR_SET_PDEATHSIG</code> so the kernel kills them when the parent dies. macOS has no equivalent, so when the engine exited abnormally the workers were reparented to PID 1 and kept running, holding memory and their ports. After a few restarts I found five leftover schedulers holding about 27 GB combined. I added a kqueue watcher thread (<code>EVFILT_PROC</code> / <code>NOTE_EXIT</code>) that blocks until the parent exits, then sends the worker <code>SIGKILL</code>. After registering the watch it re-reads <code>getppid()</code>, so a parent that exited in between is not missed. The change is in one shared helper, which covers the scheduler, detokenizer, DP controller and tokenizer router. SGLang's CI had no macOS runner then, so I verified it by hand on macOS: in an A/B repro the orphan was still alive after 8 s without the fix, and gone in 11–13 ms with it.</blockquote>
+  <table style="margin-top:22px">
+   <tr><td class="pr"><a href="https://github.com/sgl-project/sglang/pull/26882">#26882</a></td><td><b>MLX inference crashed on main.</b> Fixed a missing <code>canary_manager</code> at startup and unset <code>input_ids</code> in the overlap loop at prefill; added a regression test.</td><td class="d">2026-06-03</td><td class="k">scheduler</td></tr>
+   <tr><td class="pr"><a href="https://github.com/sgl-project/sglang/pull/27190">#27190</a></td><td><b>Orphaned workers on macOS.</b> Workers now exit when the parent engine dies, instead of piling up and holding memory and ports.</td><td class="d">2026-06-11</td><td class="k">lifecycle</td></tr>
+   <tr><td class="pr"><a href="https://github.com/sgl-project/sglang/pull/28122">#28122</a></td><td><b>Metal traces from the server.</b> The server profiler can capture Metal GPU traces (MLX and MPS), so <code>bench_serving --profile</code> works on Apple Silicon; a failed capture returns an error instead of crashing.</td><td class="d">2026-06-17</td><td class="k">profiling</td></tr>
+   <tr><td class="pr"><a href="https://github.com/sgl-project/sglang/pull/29311">#29311</a></td><td><b>Test fix.</b> Updated an MLX unit test to the refactored <code>FutureMap.stash()</code> API; it had been failing on main.</td><td class="d">2026-06-25</td><td class="k">tests</td></tr>
+   <tr><td class="pr"><a href="https://github.com/sgl-project/sglang/pull/29217">#29217</a></td><td><b>Profiling never stopped on MLX.</b> The MLX loop never advanced the step counter, so <code>--profile-steps</code> was ignored and the 300 s watchdog killed the server mid-trace. Now each step is counted.</td><td class="d">2026-07-01</td><td class="k">profiling</td></tr>
+   <tr><td class="pr"><a href="https://github.com/sgl-project/sglang/pull/30125">#30125</a></td><td><b>Test fix, follow-up to #29217.</b> My earlier change needed two fields a test stub did not have; a new macOS CI lane surfaced the failure.</td><td class="d">2026-07-06</td><td class="k">tests</td></tr>
+  </table>
+  <h2>Scope</h2>
+  <div class="prose">
+   <p>All six PRs are in SGLang's Apple Silicon support: the MLX backend (<code>SGLANG_USE_MLX=1</code>), plus the PyTorch MPS profiling path in #28122. Most of the code is under <code>hardware_backend/mlx/</code>; the edits to shared files (scheduler, profiler manager, utils, one benchmark script) are a few lines each. Two of the six only fix tests. #29311 restores a failing test that checks the MLX scheduler still relays decode tokens through <code>FutureMap</code>. #30125 repairs the stub behind the MLX overlap-loop tests, which my own #29217 had broken; that test file went from one error back to 39/39 passing.</p>
+  </div>
+  <p class="links"><a href="https://github.com/sgl-project/sglang/pulls?q=is%3Apr+author%3ALijuanTang94+is%3Amerged">All merged PRs on GitHub →</a></p>
+<nav class="pager" aria-label="More work"><a href="../flashdeal/">← FlashDeal</a><a href="../paper/">Measuring the serving stack →</a></nav>
+</main>
+<footer><span>© 2026 Lijuan Tang · Seattle</span><span><a href="mailto:lijuantang.swe@gmail.com">lijuantang.swe@gmail.com</a> · <a href="https://github.com/LijuanTang94">GitHub</a> · <a href="https://www.linkedin.com/in/lijuantang">LinkedIn</a></span></footer>
+</div>
+</body></html>
