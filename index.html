@@ -9,6 +9,44 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+.hero h1{max-width:15ch;font-size:clamp(40px,6.4vw,82px)}
+.flag{display:inline-flex;align-items:center;gap:8px;background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;margin-bottom:18px}
+.feature{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;min-height:0}
+.feature .vis{padding:84px 30px 40px}
+.feature .story{padding:44px 44px 40px 8px}
+.feature h2{margin:0 0 26px;font-size:clamp(28px,3vw,38px);max-width:16ch}
+.beats{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:14px}
+.beats li{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start}
+.beats i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:14px;color:#fff;background:var(--bad)}
+.beats li.ok i{background:var(--brand)}
+.beats b{display:block;font-weight:600;font-size:17px;letter-spacing:-.01em}
+.beats span{color:#4b5563;font-size:15.5px}
+.more-link{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--brand)}
+.more-link svg{width:18px;height:18px;transition:transform .3s}
+a.tile:hover .more-link svg{transform:translateX(4px)}
+.habits{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:1100px){.habits{grid-template-columns:repeat(2,1fr)}}
+.habit{padding:28px;justify-content:space-between;gap:26px}
+.habit .n{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px;margin-bottom:18px}
+.habit h3{font-size:22px;margin-bottom:8px}
+.habit p{margin:0;color:#4b5563;font-size:15.5px}
+.proof{background:var(--node);border-radius:16px;padding:14px 16px;box-shadow:0 2px 10px -4px var(--shadow)}
+.proof b{display:block;font-size:20px;font-weight:650;letter-spacing:-.03em;color:var(--brand);font-variant-numeric:tabular-nums}
+.proof span{font-size:13.5px;color:var(--mute)}
+.bf{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.bf li{display:flex;gap:10px;align-items:baseline;font-size:15.5px;color:#4b5563}
+.bf li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--bad);transform:translateY(-1px)}
+.bf li.f::before{background:var(--brand)}
+.bento .tile.s6:not(.exp):not(.contact){min-height:420px}
+@media(max-width:900px){
+ .feature{grid-template-columns:1fr}
+ .feature .vis{padding:70px 20px 10px}
+ .feature .story{padding:10px 22px 26px}
+ .habits{grid-template-columns:1fr;gap:14px}
+ .bento .tile.s6:not(.exp):not(.contact){min-height:0}
+}
+</style>
 </head><body>
 
 
@@ -18,24 +56,44 @@
 <main class="wrap" id="main">
 <section class="hero">
  <span class="status"><i></i>Open to New Grad 2027 roles</span>
- <h1>I build backends that stay <span class="u">correct</span> under load.</h1>
- <p class="sub">Backend and full-stack engineer, finishing an M.S. at Northeastern in Seattle.</p>
+ <h1>I find out why systems <span class="u">break</span> under load, and prove the fix.</h1>
+ <p class="sub">I'm Lijuan, a backend and full-stack engineer finishing an M.S. at Northeastern in Seattle. When a number looks wrong, I want to know why.</p>
  <div class="cta">
-  <a class="pill solid" href="mailto:lijuantang.swe@gmail.com"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>Email me</a>
-  <a class="pill ghost" href="https://github.com/LijuanTang94"><svg class="ico" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>GitHub</a>
+  <a class="pill solid" href="#start"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Start with one story</a>
+  <a class="pill ghost" href="mailto:lijuantang.swe@gmail.com"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>Email me</a>
  </div>
 </section>
 
-<h2 class="sr">Selected work</h2>
-<section class="bento" id="work" aria-label="Selected work">
- <a class="tile s7 tall" href="flashdeal/">
+<section id="start" aria-labelledby="start-h">
+ <span class="flag">Start here</span>
+ <a class="tile feature" href="flashdeal/">
   <span class="chip"><span class="dot" id="fdDot"></span><b id="fdLoad">4K/s</b><span id="fdState">running</span></span>
-  <span class="go"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
   <div class="vis"><div id="dots" aria-hidden="true"></div></div>
-  <div class="txt"><h3>FlashDeal</h3><p>Found a virtual-thread deadlock at 20K/s and fixed it.</p></div>
+  <div class="story">
+   <h2 id="start-h">FlashDeal froze at 20K/s. Here is how I found out why.</h2>
+   <ol class="beats">
+    <li><i>1</i><div><b>It froze</b><span>3 of 6 runs hung. Nothing was lost, but nothing moved.</span></div></li>
+    <li><i>2</i><div><b>I found the wait</b><span>A thread dump showed 256 virtual threads pinned in one RabbitMQ call.</span></div></li>
+    <li class="ok"><i>3</i><div><b>I fixed it and measured</b><span>A bounded channel pool. After it, 0 of 4 runs hung.</span></div></li>
+   </ol>
+   <span class="more-link">Read the full story<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </div>
  </a>
+</section>
 
- <a class="tile s5 tall" href="sglang/">
+<h2>What I'm like</h2>
+<p class="lead">Four things about how I work, each backed by something real.</p>
+<section class="habits" aria-label="What I'm like">
+ <a class="tile habit" href="flashdeal/"><div><span class="n">1</span><h3>I dig until I find the cause</h3><p>I make the failure happen again and capture it, then fix it and measure.</p></div><div class="proof"><b>256 pinned → 0 hung</b><span>found in a thread dump, then 4 of 4 runs passed</span></div></a>
+ <a class="tile habit" href="paper/"><div><span class="n">2</span><h3>Odd numbers make me curious</h3><p>Models scoring 0% looked wrong, so I asked why. The answer became a paper.</p></div><div class="proof"><b>First author</b><span>REALM @ EMNLP 2026, with Yuemeng Zheng</span></div></a>
+ <a class="tile habit" href="experience/"><div><span class="n">3</span><h3>I start things myself</h3><p>In a company meeting I noticed marketing building a daily table for the CEO by hand, and turned it into a one-click export.</p></div><div class="proof"><b>~30 min → ~30 s</b><span>a daily task at Crewasis.AI</span></div></a>
+ <a class="tile habit" href="sglang/"><div><span class="n">4</span><h3>I learn what the problem needs</h3><p>JVM thread scheduling, Apple's MLX backend, Kafka, LLM evals. Each project took me somewhere new.</p></div><div class="proof"><b>6 merged PRs</b><span>in SGLang, an LLM serving engine</span></div></a>
+</section>
+
+<h2 id="work">More things I dug into</h2>
+<p class="lead">Each one starts with something that broke, and ends with what I changed.</p>
+<section class="bento" aria-label="More work">
+ <a class="tile s6" href="sglang/">
   <span class="chip"><b>6</b> merged PRs</span>
   <span class="go"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
   <div class="vis">
@@ -49,17 +107,17 @@
     <g class="sg-kid" style="animation-delay:.3s"><rect class="node" x="270" y="176" width="72" height="40" rx="20" style="animation-delay:.3s"/><text class="nt" x="306" y="200" text-anchor="middle">router</text></g>
    </svg>
   </div>
-  <div class="txt"><h3>SGLang</h3><p>Workers now exit when the engine does.</p></div>
+  <div class="txt"><h3>SGLang</h3><ul class="bf"><li>On macOS, workers kept running after the engine died.</li><li class="f">Now they exit within 11–13 ms. 6 PRs merged.</li></ul></div>
  </a>
 
- <a class="tile s4" href="paper/">
-  <span class="chip"><span class="dot"></span>EMNLP 2026 workshop</span>
+ <a class="tile s6" href="paper/">
+  <span class="chip"><span class="dot"></span>REALM @ EMNLP 2026</span>
   <span class="go"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
   <div class="vis"><svg viewBox="0 0 300 170" aria-hidden="true"><g id="bars"></g></svg></div>
-  <div class="txt"><h3>A 0% score can be the server</h3><p>Paper on serving-layer confounds in agent evals.</p></div>
+  <div class="txt"><h3>Paper: a 0% score can be the server</h3><ul class="bf"><li>Models scored 0% at tool calling on Ollama.</li><li class="f">The server had rejected the request. A plain-text hint lifted every size.</li></ul></div>
  </a>
 
- <a class="tile s4" href="expense/">
+ <a class="tile s6" href="expense/">
   <span class="chip"><span class="dot"></span>Live demo</span>
   <span class="go"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
   <div class="vis">
@@ -71,10 +129,10 @@
     <g class="ex-dot"><circle cx="46" cy="24" r="16" style="fill:var(--brand)" opacity=".15"/><circle cx="46" cy="24" r="7" style="fill:var(--brand)"/></g>
    </svg>
   </div>
-  <div class="txt"><h3>Expense Approval</h3><p>Who may approve what, enforced twice.</p></div>
+  <div class="txt"><h3>Expense Approval</h3><ul class="bf"><li>A code review found anyone could self-register as finance.</li><li class="f">Fixed, with a unit test and an HTTP integration test.</li></ul></div>
  </a>
 
- <a class="tile s4" href="careplan/">
+ <a class="tile s6" href="careplan/">
   <span class="chip"><span class="dot"></span>RAG</span>
   <span class="go"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
   <div class="vis">
@@ -85,7 +143,7 @@
     <g id="cpFlow"></g><g id="cpNodes"></g>
    </svg>
   </div>
-  <div class="txt"><h3>CarePlan RAG</h3><p>Slow LLM calls, off the request path.</p></div>
+  <div class="txt"><h3>CarePlan RAG</h3><ul class="bf"><li>LLM calls take seconds, too long to hold a request open.</li><li class="f">Requests return at once; a leased worker saves exactly one plan.</li></ul></div>
  </a>
 
  <a class="tile s6 exp" href="experience/" aria-label="Experience and education">
