@@ -7,59 +7,219 @@
 <meta property="og:url" content="https://lijuantang94.github.io/paper/"><meta property="og:image" content="https://lijuantang94.github.io/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <style>
-.result{max-width:560px}
-.result th{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:left;padding:0 12px 8px 0;vertical-align:bottom}
-.result td.n,.result th.n{text-align:right;font-family:var(--mono);font-size:15px;white-space:nowrap}
-.result td.n b{font-weight:600;color:var(--accent)}
-pre.bib{font:400 13px/1.55 var(--mono);background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:14px 16px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
-pre.bib code{font:inherit;background:none;border:0;border-radius:0;padding:0}
+.by{margin:18px 0 0;font-size:16px;color:var(--mute)}
+.by b{color:var(--ink);font-weight:600}
+.stat.bad .big{color:var(--bad)}
+
+.probe{background:var(--tile);border-radius:var(--r);padding:34px}
+.probe .req{display:flex;justify-content:center}
+.probe .req span{background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;font-weight:500;font-size:15px}
+.srv{--g:14px;list-style:none;margin:0;padding:58px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g);position:relative}
+.srv::before,.srv::after,.srv>li::before{content:"";position:absolute;background:repeating-linear-gradient(90deg,var(--brand) 0 6px,transparent 6px 12px);opacity:.55}
+.srv::before{top:24px;height:2px;left:calc((100% - 3*var(--g))/8);right:calc((100% - 3*var(--g))/8)}
+.srv::after,.srv>li::before{width:2px;background:repeating-linear-gradient(180deg,var(--brand) 0 6px,transparent 6px 12px);animation:drip 1.2s linear infinite}
+.srv::after{top:0;height:24px;left:calc(50% - 1px)}
+.srv>li::before{top:-34px;height:34px;left:calc(50% - 1px)}
+@keyframes drip{to{background-position:0 12px}}
+.srv>li{position:relative;background:var(--node);border-radius:20px;padding:20px 20px 22px;box-shadow:0 3px 12px -6px var(--shadow);min-width:0}
+.srv>li::after{content:"";position:absolute;left:calc(50% - 5px);top:-40px;width:10px;height:10px;border-radius:50%;background:var(--brand);opacity:0;animation:packet 4.8s cubic-bezier(.5,0,.5,1) infinite;animation-delay:calc(var(--i)*.25s)}
+@keyframes packet{0%{transform:translateY(0);opacity:0}6%{opacity:1}20%{transform:translateY(34px);opacity:1}26%,100%{transform:translateY(34px);opacity:0}}
+.srv b{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.out{display:inline-flex;align-items:center;gap:7px;margin:10px 0 10px;border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:600;background:var(--tile);color:#374151}
+.out::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.bad .out{background:var(--bad-soft);color:#d63b17}
+.ok .out{background:var(--brand-soft);color:var(--brand)}
+.srv p{margin:0;font-size:15px;color:#4b5563;line-height:1.45}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:26px;justify-content:center}
+.chain>small{font-size:14.5px;color:var(--mute);margin-right:2px}
+.chain .flow{margin:0;justify-content:center}
+.chain .flow span.x{background:var(--bad);color:#fff}
+
+.res{margin:0;background:var(--tile);border-radius:var(--r);padding:36px 36px 28px}
+.res .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.res .top .legend{margin:0;justify-content:flex-start}
+.replay{border:0;background:var(--node);border-radius:999px;padding:8px 14px;font:500 14px var(--font);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px;box-shadow:0 2px 8px -4px var(--shadow)}
+.replay svg{width:15px;height:15px}
+.chart{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.pair{height:250px;display:flex;justify-content:center;align-items:flex-end;gap:8px}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;width:clamp(18px,36%,56px)}
+.col span{font-size:15px;font-weight:600;margin-bottom:6px;font-variant-numeric:tabular-nums;color:var(--mute);transition:opacity .4s;transition-delay:calc(var(--d)*.09s + .9s)}
+.col.h span{color:var(--brand)}
+.col i{flex:none;display:block;width:100%;height:max(4px,calc(var(--v)*1%));border-radius:12px 12px 6px 6px;background:var(--idle)}
+.col.h i{background:var(--brand);transition:height 1.3s cubic-bezier(.3,1.25,.5,1);transition-delay:calc(var(--d)*.09s)}
+.chart.pre .col.h i{height:max(4px,calc(var(--f)*1%))}
+.chart.pre .col.h span{opacity:0;transition-delay:0s}
+.chart.snap .col.h i,.chart.snap .col.h span{transition:none}
+.grp b{display:block;text-align:center;margin-top:12px;font-weight:500;font-size:15px;color:var(--mute)}
+.res figcaption{font-size:14px;color:var(--mute);margin-top:22px;text-align:center}
+.lead2{font-size:18px;color:var(--mute);max-width:56ch;margin:-14px 0 28px}
+.lead2 b{color:var(--ink);font-weight:600}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.duo>div{background:var(--tile);border-radius:24px;padding:26px;min-width:0}
+.duo h3{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:0 0 6px;line-height:1.3}
+.duo p{margin:0;font-size:15.5px;color:#4b5563}
+.hb{display:grid;gap:12px;margin-top:20px}
+.hb small{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.hb i{display:flex;align-items:center;justify-content:flex-end;height:34px;width:calc(var(--v)*1%);background:var(--brand);border-radius:10px;color:#fff;padding:0 12px;font-style:normal;font-weight:600;font-size:14.5px;font-variant-numeric:tabular-nums}
+.hb i.lo{background:var(--idle);color:var(--ink)}
+.undef{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.undef .big{font-size:clamp(30px,3vw,40px);font-weight:650;letter-spacing:-.04em;line-height:1;margin-right:6px}
+.undef .out{margin:0;background:var(--bad-soft);color:#d63b17}
+
+table.nums{border-collapse:separate;border-spacing:0 6px;margin-top:6px;font-size:15px;width:100%;max-width:420px}
+table.nums th{font-weight:500;color:var(--mute);text-align:left;padding:0 14px 2px}
+table.nums td{background:var(--node);padding:8px 14px;font-variant-numeric:tabular-nums}
+table.nums td:first-child{border-radius:10px 0 0 10px;font-weight:500;color:var(--ink)}
+table.nums td:last-child{border-radius:0 10px 10px 0;color:var(--brand);font-weight:600}
+table.nums .n{text-align:right}
+
+.steps.plain>li::before{margin-bottom:14px}
+.rows .tagp{min-width:104px;text-align:center}
+pre.bib{font:400 13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--node);border-radius:14px;padding:16px 18px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+pre.bib code{font:inherit;background:none;border-radius:0;padding:0;color:inherit}
+details.more .in.bibin{padding-left:22px}
+
+@media(max-width:900px){
+ .probe{padding:22px 16px}
+ .srv{grid-template-columns:1fr;padding-top:18px;gap:10px}
+ .srv::before,.srv::after,.srv>li::before,.srv>li::after{display:none}
+ .srv>li{padding:16px 18px 18px}
+ .chain{justify-content:flex-start}
+ .chain .flow{flex-direction:column;align-items:flex-start;gap:6px}
+ .chain .flow em{transform:rotate(90deg);margin-left:16px;line-height:1}
+ .rows .tagp{min-width:0}
+ .res{padding:22px 16px 18px;border-radius:22px}
+ .res .top{margin-bottom:20px}
+ .chart{gap:4px}
+ .pair{height:200px;gap:4px}
+ .col{width:44%}
+ .col span{font-size:12.5px}
+ .grp b{font-size:13.5px}
+ .lead2{font-size:17px}
+ .duo{grid-template-columns:1fr;gap:12px}
+ .duo>div{padding:22px 20px}
+ details.more .in.bibin{padding:0 14px 16px}
+ pre.bib{font-size:12px;padding:14px}
+}
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="wrap">
-<nav class="site" aria-label="Site"><a class="home" href="../">Lijuan Tang</a><span class="links"><a href="../#work">Work</a><a href="../sglang/">Open source</a><a href="../paper/" aria-current="page">Research</a><a href="../experience/">Experience</a><a href="mailto:lijuantang.swe@gmail.com">Email</a></span></nav>
-<main id="main">
-<header class="page-head"><p class="kicker"><a href="../#work">Work</a> / 03</p>
-<h1>Measuring the <em>serving stack</em> instead of the model</h1>
-<p class="dek">Hidden confounds in local tool-use evaluation. REALM workshop @ EMNLP 2026.</p>
-<p class="meta">Lijuan Tang (first author), Yuemeng Zheng · Archival paper, poster presentation</p>
+<nav class="site" aria-label="Site"><div class="wrap"><a class="brand" href="../">Lijuan Tang</a><a class="pill solid navmail" href="mailto:lijuantang.swe@gmail.com">Email me</a><div class="links"><a href="../#work">Work</a><a href="../sglang/">Open source</a><a href="../paper/" aria-current="page">Research</a><a href="../experience/">Experience</a><a class="pill solid" href="mailto:lijuantang.swe@gmail.com">Email me</a></div></div></nav>
+
+<main class="wrap" id="main">
+<header class="ph">
+ <a class="back" href="../#work"><svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Work</a>
+ <h1>Measuring the <em>serving stack</em> instead of the model</h1>
+ <p class="dek">Hidden confounds in local tool-use evaluation. REALM workshop @ EMNLP 2026.</p>
+ <p class="by"><b>Lijuan Tang</b> (first author) and <b>Yuemeng Zheng</b>. Archival paper, poster presentation.</p>
+ <ul class="tags" aria-label="Serving stacks"><li>Ollama 0.30.8</li><li>llama.cpp</li><li>vLLM</li><li>SGLang</li><li>LOCA-bench</li></ul>
 </header>
-<figure class="page-fig fig"><svg viewBox="0 0 480 240" role="img" aria-label="Protocol fidelity for Qwen2.5-Coder sizes: native 0, 38, 23, 59, 60 percent; with hint 35, 58, 82, 89, 80 percent"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="ahd"/></marker></defs><line class="grid" x1="44" y1="186.0" x2="470" y2="186.0"/><text class="sub" x="36" y="190.0" text-anchor="end">0%</text><line class="grid" x1="44" y1="106.0" x2="470" y2="106.0"/><text class="sub" x="36" y="110.0" text-anchor="end">50%</text><line class="grid" x1="44" y1="26.0" x2="470" y2="26.0"/><text class="sub" x="36" y="30.0" text-anchor="end">100%</text><rect class="bar" x="58" y="186.0" width="26" height="1"/><rect class="bar acc" x="88" y="130.0" width="26" height="56.0"/><text class="sub" x="86" y="202" text-anchor="middle">0.5B</text><rect class="bar" x="142" y="125.2" width="26" height="60.8"/><rect class="bar acc" x="172" y="93.2" width="26" height="92.8"/><text class="sub" x="170" y="202" text-anchor="middle">1.5B</text><rect class="bar" x="226" y="149.2" width="26" height="36.8"/><rect class="bar acc" x="256" y="54.80000000000001" width="26" height="131.2"/><text class="sub" x="254" y="202" text-anchor="middle">3B</text><rect class="bar" x="310" y="91.6" width="26" height="94.4"/><rect class="bar acc" x="340" y="43.599999999999994" width="26" height="142.4"/><text class="sub" x="338" y="202" text-anchor="middle">7B</text><rect class="bar" x="394" y="90.0" width="26" height="96.0"/><rect class="bar acc" x="424" y="58.0" width="26" height="128.0"/><text class="sub" x="422" y="202" text-anchor="middle">14B</text><rect class="bar" x="44" y="212" width="10" height="10"/><text class="sub" x="60" y="221">native tool channel</text><rect class="bar acc" x="214" y="212" width="10" height="10"/><text class="sub" x="230" y="221">native + plain-text hint</text></svg><figcaption>Protocol fidelity by model size: Qwen2.5-Coder on Ollama 0.30.8, per-seed mean over 8 task instances. Same data as the table below.</figcaption></figure>
 
+<section class="stats" aria-label="Results">
+ <div class="stat dark"><div class="big">23% <small>→</small> 82%</div><div class="cap">Qwen2.5-Coder 3B protocol fidelity, native vs native + hint</div></div>
+ <div class="stat bad"><div class="big">0%</div><div class="cap">what Phi-3 and Gemma-3 were scored after Ollama rejected the request</div></div>
+ <div class="stat"><div class="big">4 <small>stacks</small></div><div class="cap">probed with the same tool-call request</div></div>
+</section>
 
-  <div class="cols">
-   <div class="prose">
-    <p>Ollama, llama.cpp, vLLM and SGLang handle the same tool-call request differently. Ollama rejects the request for some models (Phi-3, Gemma-3) with HTTP 400 before the model runs, and the benchmark harness logged that as an ordinary turn with no tool call, so the model was scored 0%. The same weights run fine on llama.cpp; vLLM refuses the request unless launched with tool-parsing flags, and SGLang accepts it but returns the call as plain text unless a parser is set.</p>
-    <p>The study patches an open-source coding-agent benchmark (LOCA-bench) to switch between serving conditions, labels every model turn by outcome, and probes the four stacks with the same request. For anyone running agent evals, the takeaway is that a low or zero tool-call rate can be the server's policy, not the model's ability: pin the stack and version, log serving failures separately from model failures, and report per-run rates with intervals.</p>
-   </div>
-   <ul class="plain">
-    <li><b>Authors</b> Lijuan Tang, Yuemeng Zheng (Northeastern University, Seattle)</li>
-    <li><b>Venue</b> REALM @ EMNLP 2026, archival, poster. ACL Anthology <span class="mono" style="font-size:14px">2026.realm-1.7</span></li>
-    <li><b>Stacks</b> Ollama 0.30.8, llama.cpp, vLLM, SGLang</li>
-    <li><b>Reproducible</b> patch, configs, analysis scripts and per-run CSVs are public</li>
-   </ul>
+<h2>Same request, four servers, four answers</h2>
+<div class="probe" role="group" aria-label="How four serving stacks handle the same tool-call request">
+ <div class="req"><span>One tool-call request</span></div>
+ <ol class="srv">
+  <li class="bad" style="--i:0"><b>Ollama</b><span class="out">HTTP 400</span><p>Rejects it for some models (Phi-3, Gemma-3) before the model runs.</p></li>
+  <li class="ok" style="--i:1"><b>llama.cpp</b><span class="out">Runs fine</span><p>The same weights run fine.</p></li>
+  <li style="--i:2"><b>vLLM</b><span class="out">Refused</span><p>Unless launched with tool-parsing flags.</p></li>
+  <li style="--i:3"><b>SGLang</b><span class="out">Plain text</span><p>Accepts it, but returns the call as text unless a parser is set.</p></li>
+ </ol>
+ <div class="chain"><small>On Ollama, the 400 became a score:</small><div class="flow"><span>HTTP 400</span><em>→</em><span>logged as an ordinary turn</span><em>→</em><span>no tool call</span><em>→</em><span class="x">scored 0%</span></div></div>
+</div>
+<details class="more"><summary>What happened, in full</summary><div class="in">
+ <p>Ollama, llama.cpp, vLLM and SGLang handle the same tool-call request differently. Ollama rejects the request for some models (Phi-3, Gemma-3) with HTTP 400 before the model runs, and the benchmark harness logged that as an ordinary turn with no tool call, so the model was scored 0%. The same weights run fine on llama.cpp; vLLM refuses the request unless launched with tool-parsing flags, and SGLang accepts it but returns the call as plain text unless a parser is set.</p>
+</div></details>
+
+<h2>A plain-text hint lifted every size</h2>
+<p class="lead2"><b>Protocol fidelity</b>: the share of the model's turns that are a valid call to a tool that exists in the schema.</p>
+<figure class="res">
+ <div class="top">
+  <div class="legend"><span><i style="background:var(--idle)"></i>native tool channel</span><span><i style="background:var(--brand)"></i>native + plain-text hint</span></div>
+  <button class="replay" id="replay" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/></svg>Replay</button>
+ </div>
+ <div class="chart" id="chart" role="img" aria-label="Protocol fidelity for Qwen2.5-Coder sizes: native 0, 38, 23, 59, 60 percent; with hint 35, 58, 82, 89, 80 percent">
+  <div class="grp" style="--d:0"><div class="pair"><div class="col"><span>0%</span><i style="--v:0"></i></div><div class="col h"><span>35%</span><i style="--v:35;--f:0"></i></div></div><b>0.5B</b></div>
+  <div class="grp" style="--d:1"><div class="pair"><div class="col"><span>38%</span><i style="--v:38"></i></div><div class="col h"><span>58%</span><i style="--v:58;--f:38"></i></div></div><b>1.5B</b></div>
+  <div class="grp" style="--d:2"><div class="pair"><div class="col"><span>23%</span><i style="--v:23"></i></div><div class="col h"><span>82%</span><i style="--v:82;--f:23"></i></div></div><b>3B</b></div>
+  <div class="grp" style="--d:3"><div class="pair"><div class="col"><span>59%</span><i style="--v:59"></i></div><div class="col h"><span>89%</span><i style="--v:89;--f:59"></i></div></div><b>7B</b></div>
+  <div class="grp" style="--d:4"><div class="pair"><div class="col"><span>60%</span><i style="--v:60"></i></div><div class="col h"><span>80%</span><i style="--v:80;--f:60"></i></div></div><b>14B</b></div>
+ </div>
+ <figcaption>Protocol fidelity by model size: Qwen2.5-Coder on Ollama 0.30.8, per-seed mean over 8 task instances.</figcaption>
+</figure>
+
+<div class="duo">
+ <div>
+  <h3>The hint does not help every model</h3>
+  <p>Llama-3.2 has real native tool-call support.</p>
+  <div class="hb">
+   <div><small>native + hint</small><i style="--v:82">82%</i></div>
+   <div><small>native channel removed</small><i class="lo" style="--v:44">44%</i></div>
   </div>
+ </div>
+ <div>
+  <h3>Rejected is not zero</h3>
+  <p>Phi-3 and Gemma-3 were rejected on every native request.</p>
+  <div class="undef"><span class="big">Undefined</span><span class="out">Phi-3</span><span class="out">Gemma-3</span></div>
+  <p style="margin-top:12px">Their native fidelity is undefined, not 0%.</p>
+ </div>
+</div>
+<details class="more"><summary>How fidelity is measured, and the numbers</summary><div class="in">
+ <p>The paper measures <b>protocol fidelity</b>: the share of the model's turns that are a valid call to a tool that exists in the schema. Rejected requests and non-responses are excluded and reported separately. Keeping the native tool channel but adding a plain-text tool list and call format to the prompt raised fidelity for every Qwen2.5-Coder size. Qwen 3B went from 23% to 82%.</p>
+ <p>Per-seed mean fidelity over 8 task instances on the paper's aggregation task, Ollama 0.30.8. The hint does not help every model: Llama-3.2, which has real native tool-call support, reached 82% with native + hint but dropped to 44% when the native channel was removed. Phi-3 and Gemma-3 were rejected on every native request, so their native fidelity is undefined, not 0%.</p>
+ <table class="nums">
+  <thead><tr><th>Qwen2.5-Coder</th><th class="n">Native</th><th class="n">Native + hint</th></tr></thead>
+  <tbody>
+   <tr><td>0.5B</td><td class="n">0%</td><td class="n">35%</td></tr>
+   <tr><td>1.5B</td><td class="n">38%</td><td class="n">58%</td></tr>
+   <tr><td>3B</td><td class="n">23%</td><td class="n">82%</td></tr>
+   <tr><td>7B</td><td class="n">59%</td><td class="n">89%</td></tr>
+   <tr><td>14B</td><td class="n">60%</td><td class="n">80%</td></tr>
+  </tbody>
+ </table>
+</div></details>
 
-  <h2>Main result</h2>
-  <div class="prose">
-   <p>The paper measures <b>protocol fidelity</b>: the share of the model's turns that are a valid call to a tool that exists in the schema. Rejected requests and non-responses are excluded and reported separately. Keeping the native tool channel but adding a plain-text tool list and call format to the prompt raised fidelity for every Qwen2.5-Coder size. Qwen 3B went from 23% to 82%.</p>
-  </div>
-  <table class="result">
-   <thead><tr><th>Qwen2.5-Coder</th><th class="n">Native</th><th class="n">Native + hint</th></tr></thead>
-   <tbody>
-    <tr><td>0.5B</td><td class="n">0%</td><td class="n"><b>35%</b></td></tr>
-    <tr><td>1.5B</td><td class="n">38%</td><td class="n"><b>58%</b></td></tr>
-    <tr><td>3B</td><td class="n">23%</td><td class="n"><b>82%</b></td></tr>
-    <tr><td>7B</td><td class="n">59%</td><td class="n"><b>89%</b></td></tr>
-    <tr><td>14B</td><td class="n">60%</td><td class="n"><b>80%</b></td></tr>
-   </tbody>
-  </table>
-  <p class="notes">Per-seed mean fidelity over 8 task instances on the paper's aggregation task, Ollama 0.30.8. The hint does not help every model: Llama-3.2, which has real native tool-call support, reached 82% with native + hint but dropped to 44% when the native channel was removed. Phi-3 and Gemma-3 were rejected on every native request, so their native fidelity is undefined, not 0%.</p>
+<h2>How the study works</h2>
+<ul class="feats">
+ <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><h3>A patched benchmark</h3><p>LOCA-bench, an open-source coding-agent benchmark, switches between serving conditions.</p></li>
+ <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><path d="M17 16l2 2 3-4"/></svg></span><h3>Every turn labeled</h3><p>Each model turn is labeled by outcome.</p></li>
+ <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="2"/><rect x="3" y="15" width="18" height="5" rx="2"/><path d="M7 9v6M17 9v6"/></svg></span><h3>Four stacks, one probe</h3><p>Ollama, llama.cpp, vLLM and SGLang get the same request.</p></li>
+ <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><h3>Reproducible</h3><p>Patch, configs, analysis scripts and per-run CSVs are public.</p></li>
+</ul>
+<details class="more"><summary>The study and its takeaway, in full</summary><div class="in">
+ <p>The study patches an open-source coding-agent benchmark (LOCA-bench) to switch between serving conditions, labels every model turn by outcome, and probes the four stacks with the same request. For anyone running agent evals, the takeaway is that a low or zero tool-call rate can be the server's policy, not the model's ability: pin the stack and version, log serving failures separately from model failures, and report per-run rates with intervals.</p>
+</div></details>
 
-  <h2>Cite</h2>
+<h2>If you run agent evals</h2>
+<p class="callout">A low or zero tool-call rate can be <b>the server's policy</b>, not the model's ability.</p>
+<ol class="steps plain" style="margin-top:18px">
+ <li><h3>Pin the stack and version</h3></li>
+ <li><h3>Log serving failures separately from model failures</h3></li>
+ <li><h3>Report per-run rates with intervals</h3></li>
+</ol>
+
+<h2>The paper</h2>
+<ul class="rows">
+ <li><span class="tagp">Authors</span><span><span class="t">Lijuan Tang, Yuemeng Zheng</span><span class="s">Northeastern University, Seattle. Lijuan Tang is first author.</span></span></li>
+ <li><span class="tagp">Venue</span><span><span class="t">REALM @ EMNLP 2026</span><span class="s">Archival, poster</span></span><span class="k">ACL Anthology 2026.realm-1.7</span></li>
+ <li><span class="tagp">Stacks</span><span><span class="t">Ollama 0.30.8, llama.cpp, vLLM, SGLang</span></span></li>
+</ul>
+<div class="btnrow">
+ <a class="pill solid" href="https://aclanthology.org/2026.realm-1.7/"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Paper (ACL Anthology)</a>
+ <a class="pill ghost" href="https://arxiv.org/abs/2609.26693">arXiv</a>
+ <a class="pill ghost" href="https://github.com/LijuanTang94/serving-confound-repo">Code</a>
+ <a class="pill ghost" href="https://huggingface.co/datasets/SandyTang/serving-confound-results">Dataset</a>
+</div>
+<details class="more"><summary>Cite (BibTeX)</summary><div class="in bibin">
 <pre class="bib"><code>@inproceedings{tang-zheng-2026-measuring,
     title = "Measuring the Serving Stack Instead of the Model: Hidden Confounds in Local Tool-Use Evaluation",
     author = "Tang, Lijuan  and
@@ -79,10 +239,17 @@ pre.bib code{font:inherit;background:none;border:0;border-radius:0;padding:0}
     pages = "86--94",
     ISBN = "979-8-89176-485-9"
 }</code></pre>
+</div></details>
 
-  <p class="links"><a class="primary" href="https://aclanthology.org/2026.realm-1.7/">Paper (ACL Anthology) →</a><a href="https://arxiv.org/abs/2609.26693">arXiv</a><a href="https://github.com/LijuanTang94/serving-confound-repo">Code</a><a href="https://huggingface.co/datasets/SandyTang/serving-confound-results">Dataset</a></p>
-<nav class="pager" aria-label="More work"><a href="../sglang/">← SGLang contributions</a><a href="../expense/">Expense Approval →</a></nav>
+<nav class="pager" aria-label="More work"><a href="../sglang/"><small>Previous</small><b>SGLang contributions</b></a><a class="next" href="../expense/"><small>Next</small><b>Expense Approval</b></a></nav>
 </main>
-<footer><span>© 2026 Lijuan Tang · Seattle</span><span><a href="mailto:lijuantang.swe@gmail.com">lijuantang.swe@gmail.com</a> · <a href="https://github.com/LijuanTang94">GitHub</a> · <a href="https://www.linkedin.com/in/lijuantang">LinkedIn</a></span></footer>
-</div>
+<footer class="site"><div class="wrap"><span>© 2026 Lijuan Tang, Seattle</span><nav aria-label="Elsewhere"><a href="mailto:lijuantang.swe@gmail.com">Email</a><a href="https://github.com/LijuanTang94">GitHub</a><a href="https://www.linkedin.com/in/lijuantang">LinkedIn</a></nav></div></footer>
+<script>
+const ch=document.getElementById('chart');
+// Hint bars start at the native value and rise to the hinted value.
+function play(){ch.classList.add('snap','pre');void ch.offsetWidth;ch.classList.remove('snap');requestAnimationFrame(()=>requestAnimationFrame(()=>ch.classList.remove('pre')))}
+if('IntersectionObserver' in window){ch.classList.add('snap','pre');
+ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();play()}},{threshold:.4});io.observe(ch)}
+document.getElementById('replay').onclick=play;
+</script>
 </body></html>

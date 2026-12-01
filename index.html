@@ -7,117 +7,158 @@
 <meta property="og:url" content="https://lijuantang94.github.io/"><meta property="og:image" content="https://lijuantang94.github.io/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head><body>
+
+
 <a class="skip" href="#main">Skip to content</a>
-<div class="wrap">
-<nav class="site" aria-label="Site"><a class="home" href="./" aria-current="page">Lijuan Tang</a><span class="links"><a href="#work">Work</a><a href="sglang/">Open source</a><a href="paper/">Research</a><a href="experience/">Experience</a><a href="mailto:lijuantang.swe@gmail.com">Email</a></span></nav>
-<main id="main">
+<nav class="site" aria-label="Site"><div class="wrap"><a class="brand" href="./" aria-current="page">Lijuan Tang</a><a class="pill solid navmail" href="mailto:lijuantang.swe@gmail.com">Email me</a><div class="links"><a href="#work">Work</a><a href="sglang/">Open source</a><a href="paper/">Research</a><a href="experience/">Experience</a><a class="pill solid" href="mailto:lijuantang.swe@gmail.com">Email me</a></div></div></nav>
 
-<header class="hero">
- <div class="hero-top">
-  <div>
-   <p class="name">Lijuan Tang</p>
-   <p class="role">Backend &amp; full-stack engineer · New Grad 2027 · Seattle</p>
-   <h1>Backends that stay <em>correct</em> when the load doesn't.</h1>
-  </div>
-  <div class="panel" aria-label="Animated illustration of the FlashDeal carrier-pinning bug">
-   <div class="panel-bar"><span><i></i>FlashDeal · carrier pool</span><span>illustration</span></div>
-   <div class="panel-body">
-    <div id="mini" aria-hidden="true"></div>
-    <div class="panel-read"><span><b id="mpin">0</b> / 256 pinned · <span id="mload">4K</span>/s</span><span id="mst" class="st">draining</span></div>
-   </div>
-   <div class="panel-foot"><span>The bug I'm proudest of finding</span><a href="flashdeal/">Play with it →</a></div>
-  </div>
- </div>
- <div class="lede">
-  <div>
-   <p>I'm finishing an M.S. in Computer Software Engineering at Northeastern (Dec 2026). I build services in Java/Spring Boot and Python, and I like the part after "it works": load tests, thread dumps, and reconciling every order.</p>
-   <div class="btns"><a class="btn solid" href="mailto:lijuantang.swe@gmail.com"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>Email me</a><a class="btn" href="https://github.com/LijuanTang94"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>GitHub</a><a class="btn" href="https://www.linkedin.com/in/lijuantang"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-7M12 13a3 3 0 0 1 6 0v4"/></svg>LinkedIn</a></div>
-  </div>
-  <div class="side">
-   <p><b>Open to</b> 2027 New Grad SWE: backend, platform, full-stack. Available from February 2027.</p>
-   <p><b>Also</b> 6 merged PRs in SGLang, an open-source LLM serving engine, and a paper at REALM @ EMNLP 2026.</p>
-   <p><b>Seattle</b> · open to relocation</p>
-  </div>
- </div>
-</header>
-
-<section id="work" aria-labelledby="work-h">
- <div class="section-head"><h2 id="work-h">Selected work</h2><span class="label">5 projects</span></div>
- <div class="cards">
-  <a class="card feat" href="flashdeal/">
-   <div class="thumb fig" aria-hidden="true"><svg viewBox="0 0 960 240" role="img" aria-label="FlashDeal architecture: k6 load through Nginx to three app replicas, Redis Lua reservation gate, RabbitMQ to a consumer and MySQL, with a dead-letter queue"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="ahd"/></marker></defs><rect class="box" x="16" y="96" width="104" height="48" rx="2"/><text x="68.0" y="116.0" text-anchor="middle">k6</text><text class="sub" x="68.0" y="130.0" text-anchor="middle">10K/s offered</text><rect class="box" x="150" y="96" width="96" height="48" rx="2"/><text x="198.0" y="124.0" text-anchor="middle">Nginx</text><rect class="box" x="282" y="40" width="124" height="44" rx="2"/><text x="344.0" y="58.0" text-anchor="middle">app 1</text><text class="sub" x="344.0" y="72.0" text-anchor="middle">1 CPU · Java 21</text><line class="ln" x1="246" y1="120" x2="280" y2="62" marker-end="url(#ah)"/><rect class="box" x="282" y="96" width="124" height="44" rx="2"/><text x="344.0" y="114.0" text-anchor="middle">app 2</text><text class="sub" x="344.0" y="128.0" text-anchor="middle">1 CPU · Java 21</text><line class="ln" x1="246" y1="120" x2="280" y2="118" marker-end="url(#ah)"/><rect class="box" x="282" y="152" width="124" height="44" rx="2"/><text x="344.0" y="170.0" text-anchor="middle">app 3</text><text class="sub" x="344.0" y="184.0" text-anchor="middle">1 CPU · Java 21</text><line class="ln" x1="246" y1="120" x2="280" y2="174" marker-end="url(#ah)"/><line class="ln" x1="120" y1="120" x2="148" y2="120" marker-end="url(#ah)"/><rect class="box" x="452" y="36" width="150" height="48" rx="2"/><text x="527.0" y="56.0" text-anchor="middle">Redis · Lua</text><text class="sub" x="527.0" y="70.0" text-anchor="middle">reserve stock, atomic</text><rect class="box acc" x="452" y="132" width="150" height="48" rx="2"/><text x="527.0" y="152.0" text-anchor="middle">RabbitMQ</text><text class="sub" x="527.0" y="166.0" text-anchor="middle">confirms · retry</text><line class="ln" x1="406" y1="62" x2="428" y2="62"/><line class="ln" x1="406" y1="118" x2="428" y2="118"/><line class="ln" x1="406" y1="174" x2="428" y2="174"/><line class="ln" x1="428" y1="60" x2="428" y2="174"/><line class="ln" x1="428" y1="60" x2="450" y2="60" marker-end="url(#ah)"/><line class="ln" x1="428" y1="156" x2="450" y2="156" marker-end="url(#ah)"/><rect class="box" x="652" y="132" width="118" height="48" rx="2"/><text x="711.0" y="152.0" text-anchor="middle">consumer</text><text class="sub" x="711.0" y="166.0" text-anchor="middle">Lua CAS</text><rect class="box" x="820" y="132" width="120" height="48" rx="2"/><text x="880.0" y="152.0" text-anchor="middle">MySQL</text><text class="sub" x="880.0" y="166.0" text-anchor="middle">orders</text><rect class="box dash" x="652" y="200" width="118" height="30" rx="2"/><text x="711.0" y="219.0" text-anchor="middle">DLQ</text><line class="ln" x1="602" y1="156" x2="650" y2="156" marker-end="url(#ah)"/><line class="ln" x1="770" y1="156" x2="818" y2="156" marker-end="url(#ah)"/><line class="ln dash" x1="711" y1="180" x2="711" y2="198" marker-end="url(#ah)"/><line class="ln acc" x1="527" y1="128" x2="527" y2="100"/><text class="tag" x="535" y="112">channel pool · the deadlock</text></svg></div>
-   <span class="n">01 · Java 21 · Spring Boot · Redis · RabbitMQ</span>
-   <h3>FlashDeal</h3>
-   <p>A flash-sale backend I load-tested until it froze, then traced the freeze to pinned virtual-thread carriers and fixed it. There's an interactive version of the bug on the page.</p>
-   <div class="num">0 / 1,000 oversold<small>every completed run · hung runs 3/6 → 0/4 after the fix</small></div>
-   <span class="more">Read the write-up →</span>
-  </a>
-  <a class="card" href="sglang/">
-   <div class="thumb fig" aria-hidden="true"><svg viewBox="0 0 480 240" role="img" aria-label="SGLang fix: four worker processes watch the parent with kqueue and are killed when it exits"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="ahd"/></marker></defs><rect class="box acc" x="165" y="22" width="150" height="46" rx="2"/><text x="240.0" y="41.0" text-anchor="middle">engine</text><text class="sub" x="240.0" y="55.0" text-anchor="middle">parent process</text><g class="x"><line x1="300" y1="14" x2="318" y2="32"/><line x1="318" y1="14" x2="300" y2="32"/></g><text class="tag" x="326" y="28">exits</text><line class="ln acc" x1="62" y1="148" x2="240" y2="70" stroke-dasharray="3 3"/><rect class="box dash" x="6" y="150" width="112" height="44" rx="2"/><text x="62.0" y="176.0" text-anchor="middle">scheduler</text><line class="ln acc" x1="180" y1="148" x2="240" y2="70" stroke-dasharray="3 3"/><rect class="box dash" x="124" y="150" width="112" height="44" rx="2"/><text x="180.0" y="176.0" text-anchor="middle">detokenizer</text><line class="ln acc" x1="298" y1="148" x2="240" y2="70" stroke-dasharray="3 3"/><rect class="box dash" x="242" y="150" width="112" height="44" rx="2"/><text x="298.0" y="168.0" text-anchor="middle">DP</text><text class="sub" x="298.0" y="182.0" text-anchor="middle">controller</text><line class="ln acc" x1="416" y1="148" x2="240" y2="70" stroke-dasharray="3 3"/><rect class="box dash" x="360" y="150" width="112" height="44" rx="2"/><text x="416.0" y="168.0" text-anchor="middle">tokenizer</text><text class="sub" x="416.0" y="182.0" text-anchor="middle">router</text><text class="sub halo" x="240" y="114" text-anchor="middle">kqueue EVFILT_PROC · NOTE_EXIT</text><text class="sub" x="240" y="222" text-anchor="middle">each worker gets SIGKILL when the parent exits</text></svg></div>
-   <span class="n">02 · Open source · Python</span>
-   <h3>SGLang</h3>
-   <p>Six merged PRs on the Apple Silicon / MLX backend, including a fix for worker processes that outlived a crashed parent.</p>
-   <div class="num">6 merged PRs<small>process lifecycle · profiling · scheduler · tests</small></div>
-   <span class="more">See the PRs →</span>
-  </a>
-  <a class="card" href="paper/">
-   <div class="thumb fig" aria-hidden="true"><svg viewBox="0 0 480 240" role="img" aria-label="Protocol fidelity for Qwen2.5-Coder sizes: native 0, 38, 23, 59, 60 percent; with hint 35, 58, 82, 89, 80 percent"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="ahd"/></marker></defs><line class="grid" x1="44" y1="186.0" x2="470" y2="186.0"/><text class="sub" x="36" y="190.0" text-anchor="end">0%</text><line class="grid" x1="44" y1="106.0" x2="470" y2="106.0"/><text class="sub" x="36" y="110.0" text-anchor="end">50%</text><line class="grid" x1="44" y1="26.0" x2="470" y2="26.0"/><text class="sub" x="36" y="30.0" text-anchor="end">100%</text><rect class="bar" x="58" y="186.0" width="26" height="1"/><rect class="bar acc" x="88" y="130.0" width="26" height="56.0"/><text class="sub" x="86" y="202" text-anchor="middle">0.5B</text><rect class="bar" x="142" y="125.2" width="26" height="60.8"/><rect class="bar acc" x="172" y="93.2" width="26" height="92.8"/><text class="sub" x="170" y="202" text-anchor="middle">1.5B</text><rect class="bar" x="226" y="149.2" width="26" height="36.8"/><rect class="bar acc" x="256" y="54.80000000000001" width="26" height="131.2"/><text class="sub" x="254" y="202" text-anchor="middle">3B</text><rect class="bar" x="310" y="91.6" width="26" height="94.4"/><rect class="bar acc" x="340" y="43.599999999999994" width="26" height="142.4"/><text class="sub" x="338" y="202" text-anchor="middle">7B</text><rect class="bar" x="394" y="90.0" width="26" height="96.0"/><rect class="bar acc" x="424" y="58.0" width="26" height="128.0"/><text class="sub" x="422" y="202" text-anchor="middle">14B</text><rect class="bar" x="44" y="212" width="10" height="10"/><text class="sub" x="60" y="221">native tool channel</text><rect class="bar acc" x="214" y="212" width="10" height="10"/><text class="sub" x="230" y="221">native + plain-text hint</text></svg></div>
-   <span class="n">03 · Research</span>
-   <h3>Measuring the serving stack instead of the model</h3>
-   <p>The same tool call behaves differently on Ollama, llama.cpp, vLLM and SGLang, so a serving-layer rejection can look like a model scoring 0%.</p>
-   <div class="num">REALM @ EMNLP 2026<small>with Yuemeng Zheng · poster · code and data public</small></div>
-   <span class="more">Paper, code, data →</span>
-  </a>
-  <a class="card" href="expense/">
-   <div class="thumb fig" aria-hidden="true"><svg viewBox="0 0 480 240" role="img" aria-label="Expense state machine: DRAFT to SUBMITTED to MANAGER_APPROVED to FINANCE_APPROVED, with REJECTED from SUBMITTED or MANAGER_APPROVED"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="ahd"/></marker></defs><rect class="box" x="8" y="44" width="108" height="48" rx="2"/><text x="62" y="72" text-anchor="middle">DRAFT</text><line class="ln" x1="116" y1="68" x2="122" y2="68" marker-end="url(#ah)"/><rect class="box" x="124" y="44" width="108" height="48" rx="2"/><text x="178" y="72" text-anchor="middle">SUBMITTED</text><line class="ln" x1="232" y1="68" x2="238" y2="68" marker-end="url(#ah)"/><rect class="box" x="240" y="44" width="108" height="48" rx="2"/><text x="294" y="66" text-anchor="middle">MANAGER_</text><text x="294" y="79" text-anchor="middle">APPROVED</text><line class="ln" x1="348" y1="68" x2="354" y2="68" marker-end="url(#ah)"/><rect class="box acc" x="356" y="44" width="108" height="48" rx="2"/><text x="410" y="66" text-anchor="middle">FINANCE_</text><text x="410" y="79" text-anchor="middle">APPROVED</text><text class="sub" x="178" y="34" text-anchor="middle">submit</text><text class="sub" x="294" y="34" text-anchor="middle">manager</text><text class="sub" x="410" y="34" text-anchor="middle">finance</text><rect class="box dash" x="186" y="170" width="108" height="40" rx="2"/><text x="240.0" y="194.0" text-anchor="middle">REJECTED</text><line class="ln dash" x1="178" y1="92" x2="222" y2="168" marker-end="url(#ah)"/><line class="ln dash" x1="294" y1="92" x2="258" y2="168" marker-end="url(#ah)"/><text class="sub" x="356" y="196">409 if two approvers race</text></svg></div>
-   <span class="n">04 · Full-stack · Spring Boot · React/TS</span>
-   <h3>Expense Approval</h3>
-   <p>A reimbursement workflow where the interesting part is who is allowed to approve what. It has a live demo.</p>
-   <div class="num">32 tests<small>19 of them against real PostgreSQL (Testcontainers)</small></div>
-   <span class="more">Try the demo →</span>
-  </a>
-  <a class="card" href="careplan/">
-   <div class="thumb fig" aria-hidden="true"><svg viewBox="0 0 480 240" role="img" aria-label="CarePlan: uploads go to MinIO, keys through Kafka to an indexer writing Elasticsearch and pgvector; plan requests are claimed by a Celery worker that calls Claude with retrieved context"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="ahd"/></marker></defs><text class="sub" x="8" y="22">ingest</text><text class="sub" x="8" y="146">generate</text><rect class="box" x="8" y="34" width="80" height="40" rx="2"/><text x="48.0" y="58.0" text-anchor="middle">upload</text><rect class="box" x="108" y="34" width="80" height="40" rx="2"/><text x="148.0" y="50.0" text-anchor="middle">MinIO</text><text class="sub" x="148.0" y="64.0" text-anchor="middle">bytes</text><rect class="box" x="208" y="34" width="80" height="40" rx="2"/><text x="248.0" y="50.0" text-anchor="middle">Kafka</text><text class="sub" x="248.0" y="64.0" text-anchor="middle">key only</text><rect class="box" x="308" y="34" width="80" height="40" rx="2"/><text x="348.0" y="58.0" text-anchor="middle">indexer</text><rect class="box" x="404" y="14" width="72" height="32" rx="2"/><text x="440.0" y="34.0" text-anchor="middle">ES</text><rect class="box" x="404" y="62" width="72" height="32" rx="2"/><text x="440.0" y="82.0" text-anchor="middle">pgvector</text><line class="ln" x1="88" y1="54" x2="106" y2="54" marker-end="url(#ah)"/><line class="ln" x1="188" y1="54" x2="206" y2="54" marker-end="url(#ah)"/><line class="ln" x1="288" y1="54" x2="306" y2="54" marker-end="url(#ah)"/><line class="ln" x1="388" y1="46" x2="402" y2="32" marker-end="url(#ah)"/><line class="ln" x1="388" y1="62" x2="402" y2="76" marker-end="url(#ah)"/><rect class="box" x="8" y="158" width="80" height="40" rx="2"/><text x="48.0" y="182.0" text-anchor="middle">POST</text><rect class="box" x="108" y="158" width="90" height="40" rx="2"/><text x="153.0" y="174.0" text-anchor="middle">Postgres</text><text class="sub" x="153.0" y="188.0" text-anchor="middle">pending</text><rect class="box acc" x="218" y="158" width="80" height="40" rx="2"/><text x="258.0" y="174.0" text-anchor="middle">Celery</text><text class="sub" x="258.0" y="188.0" text-anchor="middle">lease 5 min</text><rect class="box" x="318" y="158" width="70" height="40" rx="2"/><text x="353.0" y="182.0" text-anchor="middle">Claude</text><rect class="box" x="404" y="158" width="72" height="40" rx="2"/><text x="440.0" y="182.0" text-anchor="middle">plan</text><line class="ln" x1="88" y1="178" x2="106" y2="178" marker-end="url(#ah)"/><line class="ln" x1="198" y1="178" x2="216" y2="178" marker-end="url(#ah)"/><line class="ln" x1="298" y1="178" x2="316" y2="178" marker-end="url(#ah)"/><line class="ln" x1="388" y1="178" x2="402" y2="178" marker-end="url(#ah)"/><line class="ln dash" x1="440" y1="96" x2="440" y2="156"/><text class="sub" x="434" y="130" text-anchor="end">retrieve</text></svg></div>
-   <span class="n">05 · Python · FastAPI · RAG</span>
-   <h3>CarePlan RAG</h3>
-   <p>A clinical plan generator that keeps multi-second LLM calls off the request path, with hybrid retrieval behind it.</p>
-   <div class="num">recall@3 ≥ 0.80<small>retrieval regression gate in CI</small></div>
-   <span class="more">How it's built →</span>
-  </a>
+<main class="wrap" id="main">
+<section class="hero">
+ <span class="status"><i></i>Open to New Grad 2027 roles</span>
+ <h1>I build backends that stay <span class="u">correct</span> under load.</h1>
+ <p class="sub">Backend and full-stack engineer, finishing an M.S. at Northeastern in Seattle.</p>
+ <div class="cta">
+  <a class="pill solid" href="mailto:lijuantang.swe@gmail.com"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>Email me</a>
+  <a class="pill ghost" href="https://github.com/LijuanTang94"><svg class="ico" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>GitHub</a>
  </div>
 </section>
 
-<section aria-labelledby="exp-h">
- <div class="section-head"><h2 id="exp-h">Experience</h2><a class="label" href="experience/">Full experience →</a></div>
- <ul class="timeline">
-  <li><span class="when">2025 · Sep–Dec</span><div><b>SDE intern, Crewasis.AI</b> — role-scoped REST endpoints and React/TypeScript views in a production ML portal.</div></li>
-  <li><span class="when">2024 – 2026</span><div><b>M.S., Computer Software Engineering, Northeastern University</b> — GPA 4.0, graduating December 2026.</div></li>
- </ul>
-</section>
+<h2 class="sr">Selected work</h2>
+<section class="bento" id="work" aria-label="Selected work">
+ <a class="tile s7 tall" href="flashdeal/">
+  <span class="chip"><span class="dot" id="fdDot"></span><b id="fdLoad">4K/s</b><span id="fdState">running</span></span>
+  <span class="go"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  <div class="vis"><div id="dots" aria-hidden="true"></div></div>
+  <div class="txt"><h3>FlashDeal</h3><p>Found a virtual-thread deadlock at 20K/s and fixed it.</p></div>
+ </a>
 
-<section id="contact" class="band" aria-labelledby="contact-h">
- <div class="section-head"><h2 id="contact-h">Let's talk</h2><span class="label">Email is fastest</span></div>
- <p class="pitch">Looking for a 2027 New Grad role on a backend, platform or full-stack team. I can start in February 2027.</p>
- <div class="contact">
-  <a href="mailto:lijuantang.swe@gmail.com"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg><small>Email</small><b>lijuantang.swe@gmail.com</b></a>
-  <a href="https://github.com/LijuanTang94"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg><small>GitHub</small><b>LijuanTang94</b></a>
-  <a href="https://www.linkedin.com/in/lijuantang"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-7M12 13a3 3 0 0 1 6 0v4"/></svg><small>LinkedIn</small><b>in/lijuantang</b></a>
+ <a class="tile s5 tall" href="sglang/">
+  <span class="chip"><b>6</b> merged PRs</span>
+  <span class="go"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  <div class="vis">
+   <svg viewBox="0 0 360 250" aria-hidden="true">
+    <g class="sg-edge"><path d="M180 74 C180 130 54 120 54 176"/><path d="M180 74 C180 130 135 120 135 176"/><path d="M180 74 C180 130 225 120 225 176"/><path d="M180 74 C180 130 306 120 306 176"/></g>
+    <rect class="sg-ring" x="120" y="30" width="120" height="44" rx="22"/>
+    <g class="sg-parent"><rect class="node" x="120" y="30" width="120" height="44" rx="22" style="fill:var(--brand)"/><text x="180" y="57" text-anchor="middle" style="font:600 13px var(--font);fill:#fff">engine</text></g>
+    <g class="sg-kid"><rect class="node" x="18" y="176" width="72" height="40" rx="20"/><text class="nt" x="54" y="200" text-anchor="middle">scheduler</text></g>
+    <g class="sg-kid" style="animation-delay:.1s"><rect class="node" x="99" y="176" width="72" height="40" rx="20" style="animation-delay:.1s"/><text class="nt" x="135" y="200" text-anchor="middle">detok</text></g>
+    <g class="sg-kid" style="animation-delay:.2s"><rect class="node" x="189" y="176" width="72" height="40" rx="20" style="animation-delay:.2s"/><text class="nt" x="225" y="200" text-anchor="middle">DP</text></g>
+    <g class="sg-kid" style="animation-delay:.3s"><rect class="node" x="270" y="176" width="72" height="40" rx="20" style="animation-delay:.3s"/><text class="nt" x="306" y="200" text-anchor="middle">router</text></g>
+   </svg>
+  </div>
+  <div class="txt"><h3>SGLang</h3><p>Workers now exit when the engine does.</p></div>
+ </a>
+
+ <a class="tile s4" href="paper/">
+  <span class="chip"><span class="dot"></span>EMNLP 2026 workshop</span>
+  <span class="go"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  <div class="vis"><svg viewBox="0 0 300 170" aria-hidden="true"><g id="bars"></g></svg></div>
+  <div class="txt"><h3>A 0% score can be the server</h3><p>Paper on serving-layer confounds in agent evals.</p></div>
+ </a>
+
+ <a class="tile s4" href="expense/">
+  <span class="chip"><span class="dot"></span>Live demo</span>
+  <span class="go"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  <div class="vis">
+   <svg viewBox="0 0 410 150" aria-hidden="true">
+    <path class="edge" d="M46 24H358" style="stroke-dasharray:2 6"/>
+    <path d="M150 78 C150 96 200 100 214 108" class="edge" style="stroke-dasharray:3 5"/><path d="M254 78 C254 92 252 98 250 106" class="edge" style="stroke-dasharray:3 5"/>
+    <g id="pills"></g>
+    <rect id="rej" class="ex-rej" x="200" y="106" width="96" height="34" rx="17" style="fill:var(--node);stroke:var(--bad)" stroke-width="1.6" stroke-dasharray="4 4"/><text x="248" y="128" text-anchor="middle" style="font:500 12px var(--font);fill:var(--bad)">Rejected</text>
+    <g class="ex-dot"><circle cx="46" cy="24" r="16" style="fill:var(--brand)" opacity=".15"/><circle cx="46" cy="24" r="7" style="fill:var(--brand)"/></g>
+   </svg>
+  </div>
+  <div class="txt"><h3>Expense Approval</h3><p>Who may approve what, enforced twice.</p></div>
+ </a>
+
+ <a class="tile s4" href="careplan/">
+  <span class="chip"><span class="dot"></span>RAG</span>
+  <span class="go"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  <div class="vis">
+   <svg viewBox="0 0 320 170" aria-hidden="true">
+    <path id="laneA" class="edge" d="M30 50 H290" style="stroke-dasharray:2 6"/>
+    <path id="laneB" class="edge" d="M30 128 H290" style="stroke-dasharray:2 6"/>
+    <path class="edge" d="M268 68 V110" style="stroke-dasharray:2 6"/>
+    <g id="cpFlow"></g><g id="cpNodes"></g>
+   </svg>
+  </div>
+  <div class="txt"><h3>CarePlan RAG</h3><p>Slow LLM calls, off the request path.</p></div>
+ </a>
+
+ <a class="tile s6 exp" href="experience/" aria-label="Experience and education">
+  <div class="row"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span><div><b>SDE Intern, Crewasis.AI</b><span>2025, production ML portal</span></div></div>
+  <div class="row"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><div><b>M.S., Northeastern University</b><span>Computer Software Engineering, GPA 4.0</span></div></div>
+ </a>
+
+ <div class="tile s6 contact">
+  <div><h3>Let's talk.</h3>
+   <a class="mail" href="mailto:lijuantang.swe@gmail.com">lijuantang.swe@gmail.com<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <div class="socials">
+   <a href="https://github.com/LijuanTang94" aria-label="GitHub"><svg class="ico" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></a>
+   <a href="https://www.linkedin.com/in/lijuantang" aria-label="LinkedIn"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a3 3 0 0 1 6 0V17"/></svg></a>
+  </div>
  </div>
 </section>
-
 </main>
-<footer><span>© 2026 Lijuan Tang · Seattle</span><span>Measurement conditions sit next to each number; the raw runs are in the linked repos.</span></footer>
-</div>
+<footer class="site"><div class="wrap"><span>© 2026 Lijuan Tang, Seattle</span><nav aria-label="Elsewhere"><a href="https://github.com/LijuanTang94">GitHub</a><a href="https://www.linkedin.com/in/lijuantang">LinkedIn</a></nav></div></footer>
+
 <script>
-(()=>{const g=document.getElementById('mini');if(!g)return;const c=[];for(let i=0;i<256;i++){const e=document.createElement('i');g.appendChild(e);c.push(e)}
-const P=document.getElementById('mpin'),L=document.getElementById('mload'),S=document.getElementById('mst');
-const steps=[[4,0,0],[8,0,0],[12,0,0],[14,57,0],[16,114,0],[18,199,0],[20,256,0],[20,256,0],[20,256,0],[20,0,1],[20,0,1],[20,0,1]];
-function show([k,pin,fix]){const busy=fix?10:Math.min(256,k*14);c.forEach((e,i)=>e.className=i<pin?'pin':(i<busy?'busy':''));P.textContent=pin;L.textContent=k+'K';
- if(fix){S.textContent='fix on · draining';S.className='st'}else if(pin>=256){S.textContent='hung';S.className='st bad'}else if(pin>0){S.textContent='pinning';S.className='st bad'}else{S.textContent='draining';S.className='st'}}
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(steps[6]);return}
-let n=0;show(steps[0]);setInterval(()=>{n=(n+1)%steps.length;show(steps[n])},1100)})();
+const NS='http://www.w3.org/2000/svg',RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+// FlashDeal: ripple of pinned carriers, then a sweep when the fix is on
+(()=>{const g=document.getElementById('dots'),D=[];
+ for(let i=0;i<256;i++){const e=document.createElement('i');e.r=i>>4;e.c=i&15;e.d=Math.hypot(e.r-7.5,e.c-7.5);e.k=Math.random();g.appendChild(e);D.push(e)}
+ const L=document.getElementById('fdLoad'),S=document.getElementById('fdState'),Dot=document.getElementById('fdDot');
+ const chip=(l,s,bad)=>{L.textContent=l;S.textContent=s;Dot.className='dot'+(bad?' bad':'')};
+ const set=(fn,delay)=>D.forEach(e=>{e.style.transitionDelay=delay(e)+'ms';e.className=fn(e)});
+ if(RM){set(()=>'pin',()=>0);chip('20K/s','256 pinned',1);return}
+ (async function loop(){for(;;){
+  set(()=>'',()=>0);chip('4K/s','running',0);await wait(500);
+  set(e=>e.k<.25?'run':'',e=>e.k*900);await wait(1300);
+  chip('12K/s','running',0);set(e=>e.k<.7?'run':'',e=>e.k*700);await wait(1400);
+  chip('20K/s','pinning',1);set(()=>'pin',e=>e.d*85);
+  for(let n=1;n<=8;n++){await wait(115);S.textContent=Math.round(256*n/8)+' pinned'}
+  await wait(1500);
+  chip('20K/s','fix on',0);set(()=>'ok',e=>e.c*55);await wait(1100);
+  set(e=>e.k<.04?'live':'',e=>e.c*45);chip('20K/s','draining',0);await wait(2300);
+ }})()})();
+
+// Paper bars
+(()=>{const g=document.getElementById('bars'),nat=[0,38,23,59,60],hint=[35,58,82,89,80],lab=['0.5B','1.5B','3B','7B','14B'],H=118,base=140;
+ for(let i=0;i<5;i++){const x=20+i*56;
+  el('rect',{class:'bar-n',x,y:base-H*nat[i]/100,width:20,height:Math.max(H*nat[i]/100,2),rx:6},g);
+  const r=el('rect',{class:'bar-h',x:x+23,y:base-H*hint[i]/100,width:20,height:H*hint[i]/100,rx:6},g);r.style.setProperty('--r',Math.max(nat[i],3)/hint[i]);r.style.animationDelay=(i*.09)+'s';
+  const v=el('text',{class:'bar-l',x:x+33,y:base-H*hint[i]/100-7,'text-anchor':'middle'},g);v.textContent=hint[i]+'%';v.style.animationDelay=(i*.09)+'s';
+  el('text',{x:x+21,y:base+20,'text-anchor':'middle',style:'font:500 11.5px var(--font);fill:var(--soft)'},g).textContent=lab[i]}})();
+
+// Expense: approve path, then a rejected path
+(()=>{const g=document.getElementById('pills'),names=['Draft','Submitted','Manager','Finance'],ons=[];
+ names.forEach((n,i)=>{const x=4+i*104,grp=el('g',{},g);
+  el('rect',{x,y:42,width:84,height:36,rx:18,class:'node'},grp);
+  ons.push(el('rect',{x,y:42,width:84,height:36,rx:18,class:'ex-on',style:'fill:var(--brand-soft);stroke:var(--brand)','stroke-width':1.4},grp));
+  el('text',{x:x+42,y:65,'text-anchor':'middle',style:'font:500 12px var(--font);fill:var(--ink)'},grp).textContent=n});
+ const dot=document.querySelector('.ex-dot'),rej=document.getElementById('rej');
+ const A=[0,104,208,312,312,312].map(x=>[x,0]),B=[[0,0],[104,0],[208,0],[202,72],[202,72],[202,72]];
+ let cyc=0,k=0;
+ function step(){const rp=cyc%2,path=rp?B:A,[x,y]=path[k];dot.style.transform=`translate(${x}px,${y}px)`;
+  const lit=rp&&k>=3?2:Math.min(k,3);ons.forEach((o,i)=>o.classList.toggle('lit',i<=lit));
+  rej.style.fill=rp&&k>=3?'var(--bad-soft)':'var(--node)';
+  if(++k>=path.length){k=0;cyc++}}
+ if(RM){k=3;step();return}
+ step();setInterval(step,950)})();
+
+// CarePlan flow
+(()=>{const g=document.getElementById('cpNodes'),f=document.getElementById('cpFlow');
+ const rows=[[[['Upload',30],['Kafka',130],['Index',232]],50],[[['Request',30],['Worker',130],['Claude',232]],128]];
+ rows.forEach(([row,y])=>row.forEach(([n,x])=>{const hi=n==='Worker';
+  el('rect',{x:x-2,y:y-18,width:76,height:36,rx:18,class:'node',style:hi?'fill:var(--brand)':''},g);
+  el('text',{x:x+36,y:y+5,'text-anchor':'middle',style:`font:500 12px var(--font);fill:${hi?'#fff':'var(--ink)'}`},g).textContent=n}));
+ for(const [id,dur] of [['laneA',3.4],['laneB',2.8]])for(let k=0;k<3;k++){const c=el('circle',{r:5,style:'fill:var(--brand)'},f);
+  const m=el('animateMotion',{dur:dur+'s',repeatCount:'indefinite',begin:(k*dur/3)+'s',calcMode:'spline',keyTimes:'0;1',keySplines:'.4 0 .2 1'},c);el('mpath',{href:'#'+id},m)}})();
 </script>
 </body></html>

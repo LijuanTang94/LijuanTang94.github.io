@@ -7,76 +7,218 @@
 <meta property="og:url" content="https://lijuantang94.github.io/careplan/"><meta property="og:image" content="https://lijuantang94.github.io/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
-<style>.cp-cols{margin-top:28px}</style>
+<style>
+.fig .band{fill:var(--brand-soft);opacity:.7}
+.fig .fdot{fill:var(--brand)}.fig .fbyte{fill:var(--ink)}
+.fig text.tag.bad{fill:var(--bad)}
+.tl-lane{fill:var(--node)}
+.tl-bar{fill:var(--brand);transform-box:fill-box;transform-origin:left center;animation:tlA 10s cubic-bezier(.4,0,.6,1) infinite}
+.tl-bar.b{animation-name:tlB}
+.fig text.on{fill:#fff;font-weight:600}
+.tl-ta{animation:tlTa 10s infinite}.tl-tb{animation:tlTb 10s infinite}
+.tl-ok{animation:tlOk 10s infinite}.tl-no{animation:tlNo 10s infinite}
+.tl-lease{stroke:var(--bad);stroke-width:2;stroke-dasharray:5 5;animation:lease 10s infinite}
+@keyframes tlA{0%{transform:scaleX(0)}70%,94%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes tlB{0%,42%{transform:scaleX(0)}62%,94%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes tlTa{0%,22%{opacity:0}28%,94%{opacity:1}100%{opacity:0}}
+@keyframes tlTb{0%,52%{opacity:0}58%,94%{opacity:1}100%{opacity:0}}
+@keyframes tlOk{0%,62%{opacity:0}66%,94%{opacity:1}100%{opacity:0}}
+@keyframes tlNo{0%,70%{opacity:0}74%,94%{opacity:1}100%{opacity:0}}
+@keyframes lease{0%,36%{opacity:.35}42%,94%{opacity:1}100%{opacity:.35}}
+.ci{background:var(--tile);border-radius:var(--r);padding:30px 32px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr) 18px) minmax(0,1fr);align-items:stretch;gap:10px}
+.ci span{background:var(--node);border-radius:16px;padding:12px 14px;font-size:15px;font-weight:500;line-height:1.3;text-align:center;display:grid;place-items:center;box-shadow:0 2px 8px -4px var(--shadow);animation:ci 7s infinite;transition:none}
+.ci span.gate{background:var(--brand);color:#fff;animation:gate 7s infinite}
+.ci svg{width:18px;height:18px;color:var(--soft);align-self:center}
+@keyframes ci{0%,11%{background:var(--brand-soft);color:var(--brand)}15%,100%{background:var(--node);color:var(--ink)}}
+@keyframes gate{0%,70%{transform:none}76%{transform:scale(1.06)}84%,100%{transform:none}}
+.stats.mini{margin-top:18px}
+.stats+.callout,.ci+.callout,.lab+.callout,.feats+.callout,figure+.callout{margin-top:18px}
+#claims{display:grid;grid-template-columns:repeat(48,1fr);gap:4px}
+#claims i{aspect-ratio:1;border-radius:50%;background:var(--idle);animation:scan 6s infinite}
+#claims i.c{background:var(--bad);animation:none;box-shadow:0 0 0 3px rgba(255,90,54,.2)}
+@keyframes scan{0%,7%,100%{background:var(--idle)}3%{background:var(--brand2)}}
+.judge h3{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px;line-height:1.3}
+.judge p{margin:0;font-size:15.5px;color:#4b5563}
+.labels{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 26px}
+.labels span{background:var(--node);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:500;box-shadow:0 2px 8px -4px var(--shadow)}
+.labels .x{color:var(--bad)}
+.seed{display:flex;gap:8px;margin:12px 0 8px}
+.seed i{width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;animation:pop 6s infinite}
+.seed i svg{width:16px;height:16px}
+@keyframes pop{0%,100%{transform:none}8%{transform:scale(1.15)}16%{transform:none}}
+.lab .legend{justify-content:flex-start}
+@media(max-width:900px){
+ .ci{padding:22px 18px;grid-template-columns:1fr;gap:6px}
+ .ci span{font-size:14.5px;padding:11px 14px}
+ .ci svg{transform:rotate(90deg);justify-self:center}
+ #claims{grid-template-columns:repeat(30,1fr);gap:3px}
+ .stats.mini{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .stats.mini .stat{padding:18px 14px;border-radius:20px}
+ .stats.mini .big{font-size:28px}
+ .stats.mini .cap{font-size:13.5px}
+}
+</style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="wrap">
-<nav class="site" aria-label="Site"><a class="home" href="../">Lijuan Tang</a><span class="links"><a href="../#work">Work</a><a href="../sglang/">Open source</a><a href="../paper/">Research</a><a href="../experience/">Experience</a><a href="mailto:lijuantang.swe@gmail.com">Email</a></span></nav>
-<main id="main">
-<header class="page-head"><p class="kicker"><a href="../#work">Work</a> / 05</p>
-<h1>CarePlan RAG</h1>
-<p class="dek">A clinical plan generator that keeps slow LLM calls off the request path.</p>
-<p class="meta">Python · FastAPI · Celery + Redis · PostgreSQL/pgvector · Claude</p>
+<nav class="site" aria-label="Site"><div class="wrap"><a class="brand" href="../">Lijuan Tang</a><a class="pill solid navmail" href="mailto:lijuantang.swe@gmail.com">Email me</a><div class="links"><a href="../#work">Work</a><a href="../sglang/">Open source</a><a href="../paper/">Research</a><a href="../experience/">Experience</a><a class="pill solid" href="mailto:lijuantang.swe@gmail.com">Email me</a></div></div></nav>
+
+<main class="wrap" id="main">
+<header class="ph">
+ <a class="back" href="../#work"><svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Work</a>
+ <h1>CarePlan RAG</h1>
+ <p class="dek">A clinical plan generator that keeps slow LLM calls off the request path.</p>
+ <ul class="tags" aria-label="Stack"><li>Python</li><li>FastAPI</li><li>Celery + Redis</li><li>PostgreSQL/pgvector</li><li>Claude</li></ul>
 </header>
-<figure class="page-fig fig"><svg viewBox="0 0 480 240" role="img" aria-label="CarePlan: uploads go to MinIO, keys through Kafka to an indexer writing Elasticsearch and pgvector; plan requests are claimed by a Celery worker that calls Claude with retrieved context"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="ahd"/></marker></defs><text class="sub" x="8" y="22">ingest</text><text class="sub" x="8" y="146">generate</text><rect class="box" x="8" y="34" width="80" height="40" rx="2"/><text x="48.0" y="58.0" text-anchor="middle">upload</text><rect class="box" x="108" y="34" width="80" height="40" rx="2"/><text x="148.0" y="50.0" text-anchor="middle">MinIO</text><text class="sub" x="148.0" y="64.0" text-anchor="middle">bytes</text><rect class="box" x="208" y="34" width="80" height="40" rx="2"/><text x="248.0" y="50.0" text-anchor="middle">Kafka</text><text class="sub" x="248.0" y="64.0" text-anchor="middle">key only</text><rect class="box" x="308" y="34" width="80" height="40" rx="2"/><text x="348.0" y="58.0" text-anchor="middle">indexer</text><rect class="box" x="404" y="14" width="72" height="32" rx="2"/><text x="440.0" y="34.0" text-anchor="middle">ES</text><rect class="box" x="404" y="62" width="72" height="32" rx="2"/><text x="440.0" y="82.0" text-anchor="middle">pgvector</text><line class="ln" x1="88" y1="54" x2="106" y2="54" marker-end="url(#ah)"/><line class="ln" x1="188" y1="54" x2="206" y2="54" marker-end="url(#ah)"/><line class="ln" x1="288" y1="54" x2="306" y2="54" marker-end="url(#ah)"/><line class="ln" x1="388" y1="46" x2="402" y2="32" marker-end="url(#ah)"/><line class="ln" x1="388" y1="62" x2="402" y2="76" marker-end="url(#ah)"/><rect class="box" x="8" y="158" width="80" height="40" rx="2"/><text x="48.0" y="182.0" text-anchor="middle">POST</text><rect class="box" x="108" y="158" width="90" height="40" rx="2"/><text x="153.0" y="174.0" text-anchor="middle">Postgres</text><text class="sub" x="153.0" y="188.0" text-anchor="middle">pending</text><rect class="box acc" x="218" y="158" width="80" height="40" rx="2"/><text x="258.0" y="174.0" text-anchor="middle">Celery</text><text class="sub" x="258.0" y="188.0" text-anchor="middle">lease 5 min</text><rect class="box" x="318" y="158" width="70" height="40" rx="2"/><text x="353.0" y="182.0" text-anchor="middle">Claude</text><rect class="box" x="404" y="158" width="72" height="40" rx="2"/><text x="440.0" y="182.0" text-anchor="middle">plan</text><line class="ln" x1="88" y1="178" x2="106" y2="178" marker-end="url(#ah)"/><line class="ln" x1="198" y1="178" x2="216" y2="178" marker-end="url(#ah)"/><line class="ln" x1="298" y1="178" x2="316" y2="178" marker-end="url(#ah)"/><line class="ln" x1="388" y1="178" x2="402" y2="178" marker-end="url(#ah)"/><line class="ln dash" x1="440" y1="96" x2="440" y2="156"/><text class="sub" x="434" y="130" text-anchor="end">retrieve</text></svg><figcaption>Two paths. Ingest: the bytes stay in MinIO and only the key goes through Kafka. Generate: a Celery worker claims the plan with a lease and calls Claude with retrieved context.</figcaption></figure>
 
+<section class="stats" aria-label="Results">
+ <div class="stat dark"><div class="big">1.00</div><div class="cap">recall@3 in CI. The gate is ≥ 0.80 on 11 queries, pgvector path.</div></div>
+ <div class="stat"><div class="big">6 <small>/ ~720</small></div><div class="cap">claims contradicted (≈0.8%). Offline, not in CI.</div></div>
+ <div class="stat"><div class="big">5 <small>/ 5</small></div><div class="cap">seeded contradictions caught. Offline, not in CI.</div></div>
+</section>
 
-  <div class="stats">
-   <div><div class="big">1.00</div><div class="cap">recall@3 in CI · gate ≥ 0.80 · 11 queries · pgvector path</div></div>
-   <div><div class="big">6 / ~720</div><div class="cap">claims contradicted (≈0.8%) · offline, not in CI</div></div>
-   <div><div class="big">5 / 5</div><div class="cap">seeded contradictions caught · offline, not in CI</div></div>
-  </div>
+<h2>Two paths. The slow one runs in a worker.</h2>
+<figure class="page-fig fig wide"><svg viewBox="0 0 960 290" role="img" aria-label="CarePlan: uploads go to MinIO, keys through Kafka to an indexer writing Elasticsearch and pgvector; plan requests are claimed by a Celery worker that calls Claude with retrieved context"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="ahd"/></marker>
+<path id="pBytes" d="M76 76H241"/><path id="pKeyV" d="M241 76H581C660 76 700 110 791 110"/><path id="pKeyE" d="M241 76H581C660 76 700 54 791 54"/><path id="pReq" d="M76 220H241"/><path id="pGen" d="M241 220H791"/></defs>
+<text class="tag" x="16" y="24">Ingest</text><text class="tag" x="16" y="170">Generate</text>
+<rect class="band" x="334" y="182" width="610" height="76" rx="18"/>
+<line class="ln" x1="136" y1="76" x2="174" y2="76" marker-end="url(#ah)"/><line class="ln" x1="306" y1="76" x2="344" y2="76" marker-end="url(#ah)"/><line class="ln" x1="476" y1="76" x2="514" y2="76" marker-end="url(#ah)"/><line class="ln" x1="646" y1="68" x2="714" y2="56" marker-end="url(#ah)"/><line class="ln" x1="646" y1="84" x2="714" y2="106" marker-end="url(#ah)"/>
+<line class="ln" x1="136" y1="220" x2="174" y2="220" marker-end="url(#ah)"/><line class="ln" x1="306" y1="220" x2="344" y2="220" marker-end="url(#ah)"/><line class="ln" x1="476" y1="220" x2="514" y2="220" marker-end="url(#ah)"/><line class="ln" x1="646" y1="220" x2="714" y2="220" marker-end="url(#ah)"/>
+<path class="ln dash" d="M791 130V156H581V194" marker-end="url(#ah)"/><text class="sub halo" x="686" y="150" text-anchor="middle">retrieve</text>
+<g id="cpFlow"></g>
+<rect class="box" x="16" y="52" width="120" height="48" rx="10"/><text x="76" y="80" text-anchor="middle">upload</text>
+<rect class="box" x="176" y="52" width="130" height="48" rx="10"/><text x="241" y="72" text-anchor="middle">MinIO</text><text class="sub" x="241" y="88" text-anchor="middle">bytes</text>
+<rect class="box" x="346" y="52" width="130" height="48" rx="10"/><text x="411" y="72" text-anchor="middle">Kafka</text><text class="sub" x="411" y="88" text-anchor="middle">key only</text>
+<rect class="box" x="516" y="52" width="130" height="48" rx="10"/><text x="581" y="80" text-anchor="middle">indexer</text>
+<rect class="box" x="716" y="34" width="150" height="40" rx="10"/><text x="791" y="58" text-anchor="middle">Elasticsearch</text>
+<rect class="box" x="716" y="90" width="150" height="40" rx="10"/><text x="791" y="114" text-anchor="middle">pgvector</text>
+<rect class="box" x="16" y="196" width="120" height="48" rx="10"/><text x="76" y="224" text-anchor="middle">POST</text>
+<rect class="box" x="176" y="196" width="130" height="48" rx="10"/><text x="241" y="216" text-anchor="middle">Postgres</text><text class="sub" x="241" y="232" text-anchor="middle">pending</text>
+<rect class="box acc" x="346" y="196" width="130" height="48" rx="10"/><text x="411" y="216" text-anchor="middle">Celery</text><text class="sub" x="411" y="232" text-anchor="middle">lease 5 min</text>
+<rect class="box" x="516" y="196" width="130" height="48" rx="10"/><text x="581" y="224" text-anchor="middle">Claude</text>
+<rect class="box" x="716" y="196" width="150" height="48" rx="10"/><text x="791" y="224" text-anchor="middle">plan</text>
+<text class="tag" x="161" y="278" text-anchor="middle">request returns</text><text class="tag" x="639" y="278" text-anchor="middle">slow LLM call, in the worker</text>
+</svg><figcaption>Ingest: the bytes stay in MinIO and only the key goes through Kafka. Generate: a Celery worker claims the plan with a lease and calls Claude with retrieved context.</figcaption></figure>
 
-  <div class="cols cp-cols">
-   <ul class="plain">
-    <li><b>Async generation.</b> <code>POST</code> validates, de-duplicates, saves the order as <code>pending</code> and returns. A Celery worker does the multi-second LLM call and writes the plan back; the client polls a status endpoint.</li>
-    <li><b>Retrieval.</b> Elasticsearch BM25 + kNN fused with RRF, falling back to pgvector cosine search if Elasticsearch errors or returns nothing. <code>RETRIEVAL_BACKEND</code> picks the path; the default is pgvector.</li>
-   </ul>
-   <ul class="plain">
-    <li><b>Ingestion.</b> Uploads go to MinIO; only the object key goes through Kafka. A consumer fetches the bytes, chunks, embeds, and indexes into Elasticsearch and pgvector, replacing each source's chunks so a redelivery or replay converges on the same index.</li>
-    <li><b>Deploy.</b> Docker Compose locally. The same generation function also runs as an SQS-triggered Lambda on AWS, provisioned with Terraform.</li>
-   </ul>
-  </div>
+<ul class="feats">
+ <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Async generation</h3><p><code>POST</code> saves the order as <code>pending</code> and returns. A Celery worker makes the LLM call; the client polls.</p></li>
+ <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><h3>Retrieval</h3><p>Elasticsearch BM25 + kNN fused with RRF, or pgvector cosine. pgvector is the default and the fallback.</p></li>
+ <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span><h3>Ingestion</h3><p>Bytes go to MinIO, only the key goes through Kafka. A redelivery or replay converges on the same index.</p></li>
+ <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg></span><h3>Deploy</h3><p>Docker Compose locally. On AWS, the same generation function runs as an SQS-triggered Lambda.</p></li>
+</ul>
+<details class="more"><summary>The four parts in full</summary><div class="in">
+ <p><b>Async generation.</b> <code>POST</code> validates, de-duplicates, saves the order as <code>pending</code> and returns. A Celery worker does the multi-second LLM call and writes the plan back; the client polls a status endpoint.</p>
+ <p><b>Retrieval.</b> Elasticsearch BM25 + kNN fused with RRF, falling back to pgvector cosine search if Elasticsearch errors or returns nothing. <code>RETRIEVAL_BACKEND</code> picks the path; the default is pgvector.</p>
+ <p><b>Ingestion.</b> Uploads go to MinIO; only the object key goes through Kafka. A consumer fetches the bytes, chunks, embeds, and indexes into Elasticsearch and pgvector, replacing each source's chunks so a redelivery or replay converges on the same index.</p>
+ <p><b>Deploy.</b> Docker Compose locally. The same generation function also runs as an SQS-triggered Lambda on AWS, provisioned with Terraform.</p>
+</div></details>
 
-  <h2>Job claiming</h2>
-  <div class="prose">
-   <p>A worker claims a plan with one conditional <code>UPDATE</code>: it sets <code>status = processing, claimed_at = now</code> only where the row is <code>pending</code> or <code>failed</code>, or <code>processing</code> with a lease older than the limit. It continues only if exactly one row changed. The lease is 5 minutes on Celery and 60 s on Lambda (whose timeout is 30 s).</p>
-   <p>Every later write is conditioned on that <code>claimed_at</code>. If a worker is killed, Celery redelivers the unacked task, the lease has expired, and the new worker takes the job over. A worker that was only slow and lost its lease gets zero rows on its write and discards its result.</p>
-   <p class="notes">The boundary: on Celery there is no hard stop at 5 minutes. A generation that runs longer can be taken over, so the LLM may be called twice for one plan. The fencing guarantees only one result is saved; it does not prevent the second call.</p>
-  </div>
+<h2>One lease decides whose plan is saved.</h2>
+<figure class="page-fig fig wide"><svg viewBox="0 0 960 230" role="img" aria-label="Job claiming timeline: worker A claims the plan and runs past its lease; worker B takes over after the lease expires and its write saves the plan; worker A's later write changes zero rows and its result is discarded">
+<text class="tag bad" x="500" y="22" text-anchor="middle">lease expires</text>
+<text class="n" x="16" y="75">worker A</text><text class="n" x="16" y="145">worker B</text>
+<rect class="tl-lane" x="110" y="46" width="834" height="44" rx="14"/><rect class="tl-lane" x="110" y="116" width="834" height="44" rx="14"/>
+<rect class="tl-bar" x="118" y="54" width="640" height="28" rx="10"/><text class="on tl-ta" x="134" y="73">claims, calls Claude</text>
+<rect class="tl-bar b" x="510" y="124" width="220" height="28" rx="10"/><text class="on tl-tb" x="526" y="143">takes over, calls Claude</text>
+<line class="tl-lease" x1="500" y1="34" x2="500" y2="170"/>
+<g class="tl-no"><rect x="770" y="54" width="166" height="28" rx="10" fill="var(--bad-soft)"/><text x="853" y="73" text-anchor="middle" style="fill:var(--bad)">write: 0 rows, discarded</text></g>
+<g class="tl-ok"><rect x="742" y="124" width="160" height="28" rx="10" fill="var(--brand-soft)"/><text x="822" y="143" text-anchor="middle" style="fill:var(--brand)">write: 1 row, saved</text></g>
+<text class="sub" x="118" y="196">claim = one conditional UPDATE</text><text class="sub" x="944" y="196" text-anchor="end">every write is conditioned on claimed_at</text>
+</svg><figcaption>A worker that was only slow and lost its lease gets zero rows on its write and discards its result.</figcaption></figure>
+<p class="callout"><b>The boundary:</b> on Celery there is no hard stop at 5 minutes, so the LLM may be called twice for one plan. The fencing guarantees only one result is saved.</p>
+<details class="more"><summary>How the claim works</summary><div class="in">
+ <p>A worker claims a plan with one conditional <code>UPDATE</code>: it sets <code>status = processing, claimed_at = now</code> only where the row is <code>pending</code> or <code>failed</code>, or <code>processing</code> with a lease older than the limit. It continues only if exactly one row changed. The lease is 5 minutes on Celery and 60 s on Lambda (whose timeout is 30 s).</p>
+ <p>Every later write is conditioned on that <code>claimed_at</code>. If a worker is killed, Celery redelivers the unacked task, the lease has expired, and the new worker takes the job over. A worker that was only slow and lost its lease gets zero rows on its write and discards its result.</p>
+ <p>The boundary: on Celery there is no hard stop at 5 minutes. A generation that runs longer can be taken over, so the LLM may be called twice for one plan. The fencing guarantees only one result is saved; it does not prevent the second call.</p>
+</div></details>
 
-  <h2>What CI checks</h2>
-  <div class="prose">
-   <p>A <code>rag-eval</code> job runs on every push against a <code>pgvector/pgvector:pg16</code> service with real embeddings (fastembed, bge-small-en-v1.5). There is no Elasticsearch service in CI and <code>RETRIEVAL_BACKEND</code> is unset, so this tests the pgvector cosine path, not hybrid search.</p>
-   <p>It runs migrations, runs the pgvector re-ingest idempotency tests, seeds the sample knowledge base, then scores 11 labeled queries. The build fails if mean recall@3 is below 0.80. The latest run: recall@3 1.00, hit@3 1.00, MRR 0.77.</p>
-   <p class="notes">The seed set is a smoke test: it is too small to separate retrieval methods. Hybrid vs kNN vs BM25 was compared offline on an FDA drug-label corpus, not in CI.</p>
-  </div>
-
-  <h2>Offline evaluation, not in CI</h2>
-  <div class="prose">
-   <p>The factual-consistency eval costs money and needs an API key, so it is run by hand. Claude (<code>claude-sonnet-4-6</code>) splits each generated plan into atomic claims and labels each one against the retrieved context: supported, neutral (general knowledge the context doesn't cover), or contradicted.</p>
-   <p>20 cases on the seed knowledge base: 9 in-scope conditions, plus 9 drugs the knowledge base deliberately doesn't cover. About 720 claims in total; 6 were contradicted (≈0.8%). Five planted contradictions (a reversed dose, a contraindication called safe, and similar) check that the judge can fire: it caught all 5.</p>
-   <p class="notes">Not re-run with the FDA corpus loaded. The judge is a live LLM, so counts move a little between runs. It only catches conflicts with the retrieved context, not errors the context doesn't mention.</p>
-  </div>
-
-  <h2>Ingestion at scale</h2>
-  <div class="prose">
-   <p>Locally, 2,192 FDA drug-label documents went through the full MinIO → Kafka → consumer path in 499 s. Resetting the consumer group to offset 0 replayed 4,384 messages (both loads of every document); pgvector and Elasticsearch each held exactly 18,325 chunks before and after.</p>
-  </div>
-
-  <h2>Why this shape</h2>
-  <ul class="plain">
-   <li><b>Celery for generation.</b> Generation takes seconds. Holding the request open would tie up a server worker per request and leave a failure nowhere to retry. Celery gives the queue, concurrency, and retries with backoff.</li>
-   <li><b>Kafka for ingestion.</b> A durable log can be replayed from offset 0 to rebuild the index after a chunking or embedding change, and it keeps documents through an indexer outage. A task queue offers neither.</li>
-   <li><b>Claim check with MinIO.</b> Brokers are built for small messages. A multi-MB upload on the topic would inflate broker memory and make every redelivery expensive, so the bytes stay in object storage and only the key travels.</li>
-  </ul>
-  <p class="notes">The core path (API, Postgres/pgvector, Redis, worker) runs on its own; Elasticsearch, Kafka and MinIO are only needed for uploads and hybrid search.</p>
-
-  <p class="links"><a class="primary" href="https://github.com/LijuanTang94/care-plan-rag">Source →</a></p>
-<nav class="pager" aria-label="More work"><a href="../expense/">← Expense Approval</a><a href="../experience/">Experience →</a></nav>
-</main>
-<footer><span>© 2026 Lijuan Tang · Seattle</span><span><a href="mailto:lijuantang.swe@gmail.com">lijuantang.swe@gmail.com</a> · <a href="https://github.com/LijuanTang94">GitHub</a> · <a href="https://www.linkedin.com/in/lijuantang">LinkedIn</a></span></footer>
+<h2>What CI checks</h2>
+<div class="ci" aria-label="The rag-eval job">
+ <span style="animation-delay:0s">Every push</span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+ <span style="animation-delay:1s">Migrations</span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+ <span style="animation-delay:2s">Re-ingest idempotency tests</span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+ <span style="animation-delay:3s">Seed the knowledge base</span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+ <span style="animation-delay:4s">Score 11 labeled queries</span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+ <span class="gate"><span style="all:unset">Fail if <b style="white-space:nowrap;font-weight:inherit">recall@3 &lt; 0.80</b></span></span>
 </div>
+<section class="stats mini" aria-label="Latest CI run">
+ <div class="stat"><div class="big">1.00</div><div class="cap">recall@3, latest run</div></div>
+ <div class="stat"><div class="big">1.00</div><div class="cap">hit@3, latest run</div></div>
+ <div class="stat"><div class="big">0.77</div><div class="cap">MRR, latest run</div></div>
+</section>
+<p class="callout">No Elasticsearch in CI, so this tests the <b>pgvector cosine path</b>, not hybrid search.</p>
+<details class="more"><summary>The CI job in full</summary><div class="in">
+ <p>A <code>rag-eval</code> job runs on every push against a <code>pgvector/pgvector:pg16</code> service with real embeddings (fastembed, bge-small-en-v1.5). There is no Elasticsearch service in CI and <code>RETRIEVAL_BACKEND</code> is unset, so this tests the pgvector cosine path, not hybrid search.</p>
+ <p>It runs migrations, runs the pgvector re-ingest idempotency tests, seeds the sample knowledge base, then scores 11 labeled queries. The build fails if mean recall@3 is below 0.80. The latest run: recall@3 1.00, hit@3 1.00, MRR 0.77.</p>
+ <p>The seed set is a smoke test: it is too small to separate retrieval methods. Hybrid vs kNN vs BM25 was compared offline on an FDA drug-label corpus, not in CI.</p>
+</div></details>
+
+<h2>Offline evaluation, not in CI</h2>
+<div class="lab judge" role="group" aria-label="Factual-consistency eval: about 720 claims, 6 contradicted; 5 of 5 seeded contradictions caught">
+ <div>
+  <div id="claims" aria-hidden="true"></div>
+  <div class="legend"><span><i style="background:var(--idle)"></i>supported or neutral</span><span><i style="background:var(--bad)"></i>6 contradicted</span><span>one dot per claim, about 720</span></div>
+ </div>
+ <div>
+  <h3>Claude judges every claim</h3>
+  <p>Each plan is split into atomic claims, each labeled against the retrieved context.</p>
+  <div class="labels"><span>supported</span><span>neutral</span><span class="x">contradicted</span></div>
+  <h3>Can the judge fire?</h3>
+  <div class="seed" aria-hidden="true"><i><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i><i style="animation-delay:.15s"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i><i style="animation-delay:.3s"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i><i style="animation-delay:.45s"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i><i style="animation-delay:.6s"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i></div>
+  <p>5 of 5 planted contradictions caught.</p>
+ </div>
+</div>
+<p class="callout">Run by hand. It only catches conflicts with the <b>retrieved context</b>, not errors the context doesn't mention.</p>
+<details class="more"><summary>How the eval was run</summary><div class="in">
+ <p>The factual-consistency eval costs money and needs an API key, so it is run by hand. Claude (<code>claude-sonnet-4-6</code>) splits each generated plan into atomic claims and labels each one against the retrieved context: supported, neutral (general knowledge the context doesn't cover), or contradicted.</p>
+ <p>20 cases on the seed knowledge base: 11 drugs across 9 in-scope conditions, plus 9 drugs the knowledge base deliberately doesn't cover. About 720 claims in total; 6 were contradicted (≈0.8%). Five planted contradictions (a reversed dose, a contraindication called safe, and similar) check that the judge can fire: it caught all 5.</p>
+ <p>Not re-run with the FDA corpus loaded. The judge is a live LLM, so counts move a little between runs. It only catches conflicts with the retrieved context, not errors the context doesn't mention.</p>
+</div></details>
+
+<h2>Ingestion at scale</h2>
+<section class="stats" aria-label="Ingestion run">
+ <div class="stat blue"><div class="big">2,192</div><div class="cap">FDA drug-label documents through MinIO → Kafka → consumer, in 499 s</div></div>
+ <div class="stat"><div class="big">4,384</div><div class="cap">messages replayed after resetting the consumer group to offset 0</div></div>
+ <div class="stat"><div class="big">18,325</div><div class="cap">chunks in pgvector and in Elasticsearch, before and after the replay</div></div>
+</section>
+<details class="more"><summary>The run in full</summary><div class="in">
+ <p>Locally, 2,192 FDA drug-label documents went through the full MinIO → Kafka → consumer path in 499 s. Resetting the consumer group to offset 0 replayed 4,384 messages (both loads of every document); pgvector and Elasticsearch each held exactly 18,325 chunks before and after.</p>
+</div></details>
+
+<h2>Why this shape</h2>
+<ul class="feats">
+ <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="5" rx="2"/><rect x="4" y="15" width="16" height="5" rx="2"/><path d="M12 9v6"/></svg></span><h3>Celery for generation</h3><p>Generation takes seconds. Celery gives the queue, concurrency, and retries with backoff.</p></li>
+ <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg></span><h3>Kafka for ingestion</h3><p>A durable log can be replayed from offset 0 to rebuild the index. A task queue can't.</p></li>
+ <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><h3>Claim check with MinIO</h3><p>Brokers are built for small messages, so the bytes stay in object storage and only the key travels.</p></li>
+</ul>
+<p class="callout">The core path (API, Postgres/pgvector, Redis, worker) runs on its own. Elasticsearch, Kafka and MinIO are only needed for uploads and hybrid search.</p>
+<details class="more"><summary>The reasoning in full</summary><div class="in">
+ <p><b>Celery for generation.</b> Generation takes seconds. Holding the request open would tie up a server worker per request and leave a failure nowhere to retry. Celery gives the queue, concurrency, and retries with backoff.</p>
+ <p><b>Kafka for ingestion.</b> A durable log can be replayed from offset 0 to rebuild the index after a chunking or embedding change, and it keeps documents through an indexer outage. A task queue offers neither.</p>
+ <p><b>Claim check with MinIO.</b> Brokers are built for small messages. A multi-MB upload on the topic would inflate broker memory and make every redelivery expensive, so the bytes stay in object storage and only the key travels.</p>
+ <p>The core path (API, Postgres/pgvector, Redis, worker) runs on its own; Elasticsearch, Kafka and MinIO are only needed for uploads and hybrid search.</p>
+</div></details>
+
+<div class="btnrow">
+ <a class="pill solid" href="https://github.com/LijuanTang94/care-plan-rag"><svg class="ico" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Source</a>
+</div>
+
+<nav class="pager" aria-label="More work"><a href="../expense/"><small>Previous</small><b>Expense Approval</b></a><a class="next" href="../experience/"><small>Next</small><b>Experience</b></a></nav>
+</main>
+<footer class="site"><div class="wrap"><span>© 2026 Lijuan Tang, Seattle</span><nav aria-label="Elsewhere"><a href="mailto:lijuantang.swe@gmail.com">Email</a><a href="https://github.com/LijuanTang94">GitHub</a><a href="https://www.linkedin.com/in/lijuantang">LinkedIn</a></nav></div></footer>
+<script>
+const NS='http://www.w3.org/2000/svg',RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+
+// Dots drawn under the boxes: bytes stop at MinIO, keys travel on, plan work crawls through the worker.
+(()=>{if(RM)return;const f=document.getElementById('cpFlow');
+ const lanes=[['pBytes',1.6,2,7,'fbyte'],['pKeyV',3.2,2,4.5,'fdot'],['pKeyE',3.2,1,4.5,'fdot'],['pReq',.9,3,5,'fdot'],['pGen',6.4,3,5,'fdot']];
+ for(const [id,dur,n,r,cls] of lanes)for(let k=0;k<n;k++){const c=el('circle',{r,class:cls},f);
+  const m=el('animateMotion',{dur:dur+'s',repeatCount:'indefinite',begin:-(k*dur/n+(id==='pKeyE'?dur/4:0))-.01+'s',calcMode:'spline',keyTimes:'0;1',keySplines:'.4 0 .2 1'},c);el('mpath',{href:'#'+id},m)}})();
+
+(()=>{const g=document.getElementById('claims'),bad=new Set([57,166,301,389,512,655]);
+ const cols=getComputedStyle(g).gridTemplateColumns.split(' ').length||48;
+ for(let i=0;i<720;i++){const d=document.createElement('i');if(bad.has(i))d.className='c';else d.style.animationDelay=((i%cols)*70)+'ms';g.appendChild(d)}})();
+</script>
 </body></html>

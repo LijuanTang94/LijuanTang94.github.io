@@ -7,70 +7,209 @@
 <meta property="og:url" content="https://lijuantang94.github.io/expense/"><meta property="og:image" content="https://lijuantang94.github.io/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <style>
-.demo{margin-top:8px;margin-bottom:34px;background:var(--paper);border:1px solid var(--ink);padding:22px}
-.demo h2{margin:0 0 8px;font-size:26px;overflow-wrap:anywhere}
-.demo h2 a{text-decoration:none;color:var(--accent)}
-.demo .hint{font-size:16px;margin:0 0 14px}
-.demo ul.plain li{display:grid;grid-template-columns:170px 190px 1fr;gap:4px 16px;font-size:16px}
-.acct{font:500 13px/1.9 var(--mono)}
-.who{font:400 12px/2.1 var(--mono);color:var(--mute)}
-.sm-label{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:18px 0 6px}
-.flow .g{display:flex;align-items:center;white-space:nowrap}
+.fx .sm-only{display:none}
+.fx .st rect{transition:fill .4s,stroke .4s}
+.fx .st text{transition:fill .4s}
+.fx .st.seen rect{fill:var(--brand-soft);stroke:var(--brand);stroke-width:1.6}
+.fx .st.on rect{fill:var(--brand);stroke:var(--brand)}
+.fx .st.on text{fill:#fff}.fx .st.on text.sub{fill:#dfe5ff}
+.fx .st.r rect{fill:var(--node);stroke:var(--bad);stroke-dasharray:5 5;stroke-width:1.4;filter:none}
+.fx .st.r text{fill:var(--bad)}
+.fx .st.r.on rect{fill:var(--bad);stroke:var(--bad);stroke-dasharray:none}
+.fx .st.r.on text{fill:#fff}.fx .st.r.on text.sub{fill:#ffe9e3}
+.fx .ln{transition:stroke .4s}
+.fx .ln.hot{stroke:var(--brand);stroke-dasharray:6 6;animation:flow 1.2s linear infinite}
+.fx .ln.hot.bad{stroke:var(--bad)}
+.fx .tok{transition:transform .8s cubic-bezier(.5,0,.2,1)}
+.fx .tok.bad circle{fill:var(--bad)}
+.fx .tok circle{transition:fill .4s;fill:var(--brand)}
+.say{min-height:1.6em;text-align:center;font-weight:600;font-size:17px;letter-spacing:-.01em;margin:22px 0 0}
+.log{margin:22px auto 0;max-width:760px;background:var(--node);border-radius:20px;padding:18px 20px 14px;box-shadow:0 3px 10px -6px var(--shadow)}
+.log .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:14px;color:var(--mute);margin-bottom:12px}
+.log .hd b{color:var(--ink);font-size:15px}
+.log ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;min-height:132px;align-content:start}
+.log li{display:grid;grid-template-columns:28px 150px 1fr;gap:12px;align-items:center;background:var(--tile);border-radius:12px;padding:6px 12px;font-size:14.5px;animation:rowin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rowin{from{opacity:0;transform:translateY(-6px)}}
+.log .av{width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
+.log li.bad .av{background:var(--bad)}
+.log .ft{color:var(--mute)}.log .ft em{font-style:normal;color:var(--soft)}
+.log .note{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.demo{background:var(--brand);color:#fff;border-radius:var(--r);padding:34px 36px;margin-bottom:18px}
+.demo .url{display:inline-flex;align-items:center;gap:12px;font-size:clamp(22px,3vw,34px);font-weight:650;letter-spacing:-.035em;line-height:1.15;overflow-wrap:anywhere}
+.demo .url svg{width:26px;height:26px;flex:none;transition:transform .3s}
+.demo .url:hover svg{transform:translateX(4px)}
+.demo p{margin:14px 0 0;color:#dfe5ff;max-width:60ch}
+.demo code{background:rgba(255,255,255,.16);color:#fff}
+.demo a:focus-visible{outline-color:#fff}
+.accts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;list-style:none;padding:0;margin:0}
+.accts>li{background:var(--tile);border-radius:24px;padding:24px;min-width:0}
+.accts .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.accts .av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--node);color:var(--brand);display:grid;place-items:center;font-weight:650;font-size:18px;box-shadow:0 3px 10px -4px var(--shadow)}
+.accts b{display:block;font-weight:600;overflow-wrap:anywhere;line-height:1.3}
+.accts .role{color:var(--mute);font-size:14px}
+.accts p{margin:0;font-size:15.5px;color:#4b5563}
+.fixes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;list-style:none;padding:0;margin:0}
+.fixes>li{background:var(--tile);border-radius:24px;padding:26px;min-width:0;display:flex;flex-direction:column}
+.fixes .ic{margin-bottom:18px}
+.fixes h3{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:0 0 14px;line-height:1.3}
+.fixes .bf{display:grid;grid-template-columns:44px 1fr;gap:10px 12px;margin:0;font-size:15.5px;color:#4b5563}
+.fixes .bf dt{font-weight:600;font-size:14px}
+.fixes .bf dt.b{color:var(--bad)}.fixes .bf dt.f{color:var(--brand)}
+.fixes .bf dd{margin:0;min-width:0}
+.fixes .test{margin-top:auto;padding-top:18px}
+.fixes .test span{display:inline-flex;align-items:center;gap:8px;background:var(--node);border-radius:14px;padding:6px 13px 6px 10px;font-size:13.5px;font-weight:500;color:var(--brand);box-shadow:0 2px 8px -4px var(--shadow)}
+.fixes .test svg{width:16px;height:16px;flex:none}
 @media(max-width:820px){
- .demo{padding:16px}
- .demo h2{font-size:20px}
- .demo ul.plain li{grid-template-columns:1fr;gap:0}
+ .fx .lg-only{display:none}.fx .sm-only{display:block}
+ .say{font-size:16px;margin-top:16px}
+ .log{padding:16px 14px 12px}
+ .log ol{min-height:188px}
+ .fixes{grid-template-columns:1fr}
+ .log li{grid-template-columns:28px 1fr;gap:2px 12px;padding:8px 12px}
+ .log .av{grid-row:span 2}
+ .log .ft{font-size:13.5px}
+ .demo{padding:26px 22px;border-radius:22px}
 }
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="wrap">
-<nav class="site" aria-label="Site"><a class="home" href="../">Lijuan Tang</a><span class="links"><a href="../#work">Work</a><a href="../sglang/">Open source</a><a href="../paper/">Research</a><a href="../experience/">Experience</a><a href="mailto:lijuantang.swe@gmail.com">Email</a></span></nav>
-<main id="main">
-<header class="page-head"><p class="kicker"><a href="../#work">Work</a> / 04</p>
-<h1>Expense Approval</h1>
-<p class="dek">A reimbursement workflow where the interesting part is who is allowed to approve what.</p>
-<p class="meta">Java 21 · Spring Boot · PostgreSQL + Flyway · Spring Security + JWT · React 19 + TypeScript · Docker</p>
+<nav class="site" aria-label="Site"><div class="wrap"><a class="brand" href="../">Lijuan Tang</a><a class="pill solid navmail" href="mailto:lijuantang.swe@gmail.com">Email me</a><div class="links"><a href="../#work">Work</a><a href="../sglang/">Open source</a><a href="../paper/">Research</a><a href="../experience/">Experience</a><a class="pill solid" href="mailto:lijuantang.swe@gmail.com">Email me</a></div></div></nav>
+
+<main class="wrap" id="main">
+<header class="ph">
+ <a class="back" href="../#work"><svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Work</a>
+ <h1>Expense Approval</h1>
+ <p class="dek">A reimbursement workflow where the interesting part is who is allowed to approve what.</p>
+ <ul class="tags" aria-label="Stack"><li>Java 21</li><li>Spring Boot</li><li>PostgreSQL + Flyway</li><li>Spring Security + JWT</li><li>React 19 + TypeScript</li><li>Docker</li></ul>
 </header>
-<figure class="page-fig fig"><svg viewBox="0 0 480 240" role="img" aria-label="Expense state machine: DRAFT to SUBMITTED to MANAGER_APPROVED to FINANCE_APPROVED, with REJECTED from SUBMITTED or MANAGER_APPROVED"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="ahd"/></marker></defs><rect class="box" x="8" y="44" width="108" height="48" rx="2"/><text x="62" y="72" text-anchor="middle">DRAFT</text><line class="ln" x1="116" y1="68" x2="122" y2="68" marker-end="url(#ah)"/><rect class="box" x="124" y="44" width="108" height="48" rx="2"/><text x="178" y="72" text-anchor="middle">SUBMITTED</text><line class="ln" x1="232" y1="68" x2="238" y2="68" marker-end="url(#ah)"/><rect class="box" x="240" y="44" width="108" height="48" rx="2"/><text x="294" y="66" text-anchor="middle">MANAGER_</text><text x="294" y="79" text-anchor="middle">APPROVED</text><line class="ln" x1="348" y1="68" x2="354" y2="68" marker-end="url(#ah)"/><rect class="box acc" x="356" y="44" width="108" height="48" rx="2"/><text x="410" y="66" text-anchor="middle">FINANCE_</text><text x="410" y="79" text-anchor="middle">APPROVED</text><text class="sub" x="178" y="34" text-anchor="middle">submit</text><text class="sub" x="294" y="34" text-anchor="middle">manager</text><text class="sub" x="410" y="34" text-anchor="middle">finance</text><rect class="box dash" x="186" y="170" width="108" height="40" rx="2"/><text x="240.0" y="194.0" text-anchor="middle">REJECTED</text><line class="ln dash" x1="178" y1="92" x2="222" y2="168" marker-end="url(#ah)"/><line class="ln dash" x1="294" y1="92" x2="258" y2="168" marker-end="url(#ah)"/><text class="sub" x="356" y="196">409 if two approvers race</text></svg><figcaption>Request lifecycle. REJECTED is reachable from SUBMITTED or MANAGER_APPROVED; FINANCE_APPROVED and REJECTED are final.</figcaption></figure>
 
+<section class="stats" aria-label="Scope">
+ <div class="stat dark"><div class="big">32 <small>tests</small></div><div class="cap">13 unit + 19 integration on real Postgres (Testcontainers)</div></div>
+ <div class="stat"><div class="big">11</div><div class="cap">REST endpoints, 5-table schema</div></div>
+ <div class="stat"><div class="big">3 <small>roles</small></div><div class="cap">employee, manager, finance</div></div>
+</section>
 
+<h2>The state machine</h2>
+<figure class="page-fig fig fx">
+ <svg class="lg-only" viewBox="0 0 960 280" role="img" aria-label="Expense state machine: Draft to Submitted to Manager approved to Finance approved, with Rejected reachable from Submitted or Manager approved"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="ahd"/></marker></defs>
+  <path class="edge" d="M101 46H869" style="stroke-dasharray:2 6"/>
+  <g class="st" data-s="d" data-t="101,46"><rect class="box" x="16" y="70" width="170" height="56" rx="10"/><text x="101" y="103" text-anchor="middle">Draft</text></g>
+  <g class="st" data-s="s" data-t="357,46"><rect class="box" x="272" y="70" width="170" height="56" rx="10"/><text x="357" y="103" text-anchor="middle">Submitted</text></g>
+  <g class="st" data-s="m" data-t="613,46"><rect class="box" x="528" y="70" width="170" height="56" rx="10"/><text x="613" y="103" text-anchor="middle">Manager approved</text></g>
+  <g class="st" data-s="f" data-t="869,46"><rect class="box" x="784" y="70" width="170" height="56" rx="10"/><text x="869" y="96" text-anchor="middle">Finance approved</text><text class="sub" x="869" y="112" text-anchor="middle">final</text></g>
+  <g class="st r" data-s="r" data-t="485,176"><rect class="box" x="400" y="196" width="170" height="52" rx="10"/><text x="485" y="218" text-anchor="middle">Rejected</text><text class="sub" x="485" y="234" text-anchor="middle">final</text></g>
+  <line class="ln" data-e="s" x1="186" y1="98" x2="268" y2="98" marker-end="url(#ah)"/><text class="sub" x="227" y="88" text-anchor="middle">submit</text>
+  <line class="ln" data-e="m" x1="442" y1="98" x2="524" y2="98" marker-end="url(#ah)"/><text class="sub" x="483" y="88" text-anchor="middle">manager</text>
+  <line class="ln" data-e="f" x1="698" y1="98" x2="780" y2="98" marker-end="url(#ah)"/><text class="sub" x="739" y="88" text-anchor="middle">finance</text>
+  <line class="ln dash" data-e="sr" x1="372" y1="126" x2="436" y2="192" marker-end="url(#ah)"/><text class="sub" x="392" y="168" text-anchor="end">reject</text>
+  <line class="ln dash" data-e="mr" x1="598" y1="126" x2="534" y2="192" marker-end="url(#ah)"/><text class="sub" x="578" y="168">reject</text>
+  <text class="tag" x="620" y="226">409 if two approvers race</text>
+  <g class="tok" style="transform:translate(101px,46px)"><circle r="15" opacity=".15"/><circle r="7"/></g>
+ </svg>
+ <svg class="sm-only" viewBox="0 24 340 430" role="img" aria-label="Expense state machine: Draft to Submitted to Manager approved to Finance approved, with Rejected reachable from Submitted or Manager approved"><defs><marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="ahd"/></marker></defs>
+  <path class="edge" d="M20 66V366" style="stroke-dasharray:2 6"/>
+  <g class="st" data-s="d" data-t="20,66"><rect class="box" x="44" y="40" width="176" height="52" rx="10"/><text x="132" y="71" text-anchor="middle">Draft</text></g>
+  <g class="st" data-s="s" data-t="20,166"><rect class="box" x="44" y="140" width="176" height="52" rx="10"/><text x="132" y="171" text-anchor="middle">Submitted</text></g>
+  <g class="st" data-s="m" data-t="20,266"><rect class="box" x="44" y="240" width="176" height="52" rx="10"/><text x="132" y="271" text-anchor="middle">Manager approved</text></g>
+  <g class="st" data-s="f" data-t="20,366"><rect class="box" x="44" y="340" width="176" height="52" rx="10"/><text x="132" y="363" text-anchor="middle">Finance approved</text><text class="sub" x="132" y="381" text-anchor="middle">final</text></g>
+  <g class="st r" data-s="r" data-t="286,166"><rect class="box" x="240" y="190" width="92" height="52" rx="10"/><text x="286" y="213" text-anchor="middle">Rejected</text><text class="sub" x="286" y="231" text-anchor="middle">final</text></g>
+  <line class="ln" data-e="s" x1="132" y1="92" x2="132" y2="136" marker-end="url(#ah2)"/><text class="sub" x="142" y="119">submit</text>
+  <line class="ln" data-e="m" x1="132" y1="192" x2="132" y2="236" marker-end="url(#ah2)"/><text class="sub" x="142" y="219">manager</text>
+  <line class="ln" data-e="f" x1="132" y1="292" x2="132" y2="336" marker-end="url(#ah2)"/><text class="sub" x="142" y="319">finance</text>
+  <line class="ln dash" data-e="sr" x1="220" y1="172" x2="250" y2="188" marker-end="url(#ah2)"/>
+  <line class="ln dash" data-e="mr" x1="220" y1="262" x2="250" y2="246" marker-end="url(#ah2)"/>
+  <text class="tag" x="44" y="440">409 if two approvers race</text>
+  <g class="tok" style="transform:translate(20px,66px)"><circle r="15" opacity=".15"/><circle r="7"/></g>
+ </svg>
+ <p class="say" id="say" aria-live="polite">Alice drafts a request and adds a line item.</p>
+ <div class="log">
+  <div class="hd"><b>approvals</b><span>one row per transition: actor, action, from and to state, comment, time</span></div>
+  <ol id="log" aria-label="Rows added to the approvals table"></ol>
+  <p class="note">The app only ever inserts here. The database itself does not block updates or deletes.</p>
+ </div>
+ <figcaption>Request lifecycle. Rejected is reachable from Submitted or Manager approved; Finance approved and Rejected are final.</figcaption>
+</figure>
+<details class="more"><summary>The rules in full</summary><div class="in">
+ <p>A manager decides at SUBMITTED, finance at MANAGER_APPROVED; FINANCE_APPROVED and REJECTED are final. Every transition inserts a row into <code>approvals</code> (actor, action, from and to state, comment, time). The application only ever inserts into that table; the database does not block updates or deletes on it (no trigger, no REVOKE). Authorization is checked twice: a role gate on the endpoint, then stage, department and ownership checks in the service. Two approvers acting at once get a 409 from optimistic locking instead of a lost update.</p>
+ <p>The animation is an illustration of these rules using the demo accounts, not a recording of the app.</p>
+</div></details>
 
-  <section class="demo" aria-labelledby="demo-h">
-   <p class="label">Live demo</p>
-   <h2 id="demo-h"><a href="https://lijuantang-expense.duckdns.org">lijuantang-expense.duckdns.org&nbsp;→</a></h2>
-   <p class="hint">Sign in as <code>alice@acme.com</code> with password <code>password123</code> (the login form is prefilled). Every demo account uses the same password.</p>
-   <ul class="plain">
-    <li><span class="acct">alice@acme.com</span><span class="who">Employee · Engineering</span>Create a request, add a line item, submit it.</li>
-    <li><span class="acct">bob@acme.com</span><span class="who">Manager · Engineering</span>Approve or reject Alice&rsquo;s submitted request. He cannot decide on a request he filed himself.</li>
-    <li><span class="acct">dave@acme.com</span><span class="who">Manager · Sales</span>Alice&rsquo;s request is not in his list, and its URL returns not found. Department scope is checked on the server.</li>
-    <li><span class="acct">fiona@acme.com</span><span class="who">Finance</span>Final approve or reject on manager-approved requests from any department.</li>
-   </ul>
-  </section>
-  <div class="stats">
-   <div><div class="big">11</div><div class="cap">REST endpoints, 5-table schema</div></div>
-   <div><div class="big">3 roles</div><div class="cap">employee / manager / finance</div></div>
-   <div><div class="big">32 tests</div><div class="cap">13 unit + 19 integration on real Postgres (Testcontainers)</div></div>
-  </div>
-  <h2>The state machine</h2>
-  <p class="sm-label">Approve path</p>
-  <div class="flow"><div class="g"><span>DRAFT</span><em>submit →</em></div><div class="g"><span>SUBMITTED</span><em>manager →</em></div><div class="g"><span>MANAGER_APPROVED</span><em>finance →</em></div><span>FINANCE_APPROVED</span></div>
-  <p class="sm-label">Reject</p>
-  <div class="flow"><div class="g"><span>SUBMITTED</span><em>or</em></div><div class="g"><span>MANAGER_APPROVED</span><em>reject →</em></div><span>REJECTED</span></div>
-  <p class="notes">A manager decides at SUBMITTED, finance at MANAGER_APPROVED; FINANCE_APPROVED and REJECTED are final. Every transition inserts a row into <code>approvals</code> (actor, action, from and to state, comment, time). The application only ever inserts into that table; the database does not block updates or deletes on it (no trigger, no REVOKE). Authorization is checked twice: a role gate on the endpoint, then stage, department and ownership checks in the service. Two approvers acting at once get a 409 from optimistic locking instead of a lost update.</p>
-  <h2>What a code review caught, and I fixed</h2>
-  <ul class="plain">
-   <li><b>Privilege escalation.</b> The public register endpoint accepted a client-supplied <code>role</code>, so anyone could sign up as FINANCE and approve their own expenses. Fix: the role field was removed from the register request and every new account is an EMPLOYEE; pinned by a unit test and an HTTP integration test.</li>
-   <li><b>Committed secret.</b> <code>application.yml</code> had a fallback JWT signing key. Fix: the default is gone and the key comes only from <code>APP_JWT_SECRET</code>, which the deploy script generates with <code>openssl</code>; a key shorter than 32 bytes stops startup, and with none set the app makes a random key per process.</li>
-   <li><b>Lost update.</b> Two concurrent approvers could both pass the stage check and both commit. Fix: a <code>@Version</code> column (Flyway V2) makes the second commit fail, mapped to 409; an integration test races two approvers on real Postgres.</li>
-   <li><b>N+1.</b> The list endpoint ran 1 + 2N queries per page. Fix: an <code>@EntityGraph</code> loads requester and department with the page query, and the audit trail&rsquo;s actors are batch-fetched.</li>
-  </ul>
-  <p class="links"><a class="primary" href="https://lijuantang-expense.duckdns.org">Live demo →</a><a href="https://github.com/LijuanTang94/expense-approval">Source</a></p>
-<nav class="pager" aria-label="More work"><a href="../paper/">← Measuring the serving stack</a><a href="../careplan/">CarePlan RAG →</a></nav>
-</main>
-<footer><span>© 2026 Lijuan Tang · Seattle</span><span><a href="mailto:lijuantang.swe@gmail.com">lijuantang.swe@gmail.com</a> · <a href="https://github.com/LijuanTang94">GitHub</a> · <a href="https://www.linkedin.com/in/lijuantang">LinkedIn</a></span></footer>
+<h2>Checked twice, then locked</h2>
+<ol class="steps">
+ <li><h3>Role gate</h3><p>The endpoint checks the caller's role first.</p></li>
+ <li><h3>Service checks</h3><p>Then the service checks stage, department and ownership.</p></li>
+ <li><h3>Optimistic lock</h3><p>Two approvers acting at once: the second gets a 409 instead of a lost update.</p></li>
+</ol>
+
+<h2>Try it live</h2>
+<div class="demo">
+ <a class="url" href="https://lijuantang-expense.duckdns.org">lijuantang-expense.duckdns.org<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+ <p>Sign in as <code>alice@acme.com</code> with password <code>password123</code> (the login form is prefilled). Every demo account uses the same password.</p>
 </div>
+<ul class="accts">
+ <li><div class="top"><span class="av">A</span><div><b>alice@acme.com</b><span class="role">Employee, Engineering</span></div></div><p>Create a request, add a line item, submit it.</p></li>
+ <li><div class="top"><span class="av">B</span><div><b>bob@acme.com</b><span class="role">Manager, Engineering</span></div></div><p>Approve or reject Alice&rsquo;s submitted request. He cannot decide on a request he filed himself.</p></li>
+ <li><div class="top"><span class="av">D</span><div><b>dave@acme.com</b><span class="role">Manager, Sales</span></div></div><p>Alice&rsquo;s request is not in his list, and its URL returns not found. Department scope is checked on the server.</p></li>
+ <li><div class="top"><span class="av">F</span><div><b>fiona@acme.com</b><span class="role">Finance</span></div></div><p>Final approve or reject on manager-approved requests from any department.</p></li>
+</ul>
+
+<h2>What a code review caught, and I fixed</h2>
+<ul class="fixes">
+ <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M12 8v5M12 16v.01"/></svg></span><h3>Privilege escalation</h3>
+  <dl class="bf"><dt class="b">Bug</dt><dd>Anyone could register as FINANCE and approve their own expenses.</dd><dt class="f">Fix</dt><dd>No role field on register. Every new account is an EMPLOYEE.</dd></dl>
+  <div class="test"><span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Unit test + HTTP integration test</span></div></li>
+ <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></span><h3>Committed secret</h3>
+  <dl class="bf"><dt class="b">Bug</dt><dd><code>application.yml</code> had a fallback JWT signing key.</dd><dt class="f">Fix</dt><dd>The key comes only from <code>APP_JWT_SECRET</code>.</dd></dl></li>
+ <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M7 4v16M17 4v16"/><path d="M7 9h10M7 15h10"/></svg></span><h3>Lost update</h3>
+  <dl class="bf"><dt class="b">Bug</dt><dd>Two concurrent approvers could both pass the stage check and both commit.</dd><dt class="f">Fix</dt><dd>A <code>@Version</code> column makes the second commit fail, mapped to 409.</dd></dl>
+  <div class="test"><span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Integration test races two approvers on real Postgres</span></div></li>
+ <li><span class="ic"><svg class="ico" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span><h3>N+1 queries</h3>
+  <dl class="bf"><dt class="b">Bug</dt><dd>The list endpoint ran 1 + 2N queries per page.</dd><dt class="f">Fix</dt><dd>An <code>@EntityGraph</code> loads requester and department with the page query.</dd></dl></li>
+</ul>
+<details class="more"><summary>Each fix, in full</summary><div class="in"><ul>
+ <li><b>Privilege escalation.</b> The public register endpoint accepted a client-supplied <code>role</code>, so anyone could sign up as FINANCE and approve their own expenses. Fix: the role field was removed from the register request and every new account is an EMPLOYEE; pinned by a unit test and an HTTP integration test.</li>
+ <li><b>Committed secret.</b> <code>application.yml</code> had a fallback JWT signing key. Fix: the default is gone and the key comes only from <code>APP_JWT_SECRET</code>, which the deploy script generates with <code>openssl</code>; a key shorter than 32 bytes stops startup, and with none set the app makes a random key per process.</li>
+ <li><b>Lost update.</b> Two concurrent approvers could both pass the stage check and both commit. Fix: a <code>@Version</code> column (Flyway V2) makes the second commit fail, mapped to 409; an integration test races two approvers on real Postgres.</li>
+ <li><b>N+1.</b> The list endpoint ran 1 + 2N queries per page. Fix: an <code>@EntityGraph</code> loads requester and department with the page query, and the audit trail&rsquo;s actors are batch-fetched.</li>
+</ul></div></details>
+
+<div class="btnrow">
+ <a class="pill solid" href="https://lijuantang-expense.duckdns.org"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Live demo</a>
+ <a class="pill ghost" href="https://github.com/LijuanTang94/expense-approval"><svg class="ico" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Source</a>
+</div>
+
+<nav class="pager" aria-label="More work"><a href="../paper/"><small>Previous</small><b>Measuring the serving stack</b></a><a class="next" href="../careplan/"><small>Next</small><b>CarePlan RAG</b></a></nav>
+</main>
+<footer class="site"><div class="wrap"><span>© 2026 Lijuan Tang, Seattle</span><nav aria-label="Elsewhere"><a href="mailto:lijuantang.swe@gmail.com">Email</a><a href="https://github.com/LijuanTang94">GitHub</a><a href="https://www.linkedin.com/in/lijuantang">LinkedIn</a></nav></div></footer>
+<script>
+(()=>{
+ const svgs=[...document.querySelectorAll('.fx svg')],say=document.getElementById('say'),log=document.getElementById('log');
+ const T={
+  s:{to:'s',a:'Alice',v:'submits',f:'Draft',t:'Submitted',msg:'Alice submits it.'},
+  m:{to:'m',a:'Bob',v:'approves',f:'Submitted',t:'Manager approved',msg:'Bob, the Engineering manager, approves.'},
+  f:{to:'f',a:'Fiona',v:'approves',f:'Manager approved',t:'Finance approved',msg:'Fiona in finance gives the final approval.'},
+  sr:{to:'r',a:'Bob',v:'rejects',f:'Submitted',t:'Rejected',msg:'Bob rejects it. Rejected is final.'},
+  mr:{to:'r',a:'Fiona',v:'rejects',f:'Manager approved',t:'Rejected',msg:'Fiona rejects it. Rejected is final.'}};
+ const PATHS=[['s','m','f'],['s','sr'],['s','m','mr']];
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ function paint(seen,cur,edges){
+  for(const svg of svgs){
+   svg.querySelectorAll('.st').forEach(g=>{const s=g.dataset.s;g.classList.toggle('on',s===cur);g.classList.toggle('seen',s!==cur&&seen.includes(s))});
+   svg.querySelectorAll('.ln[data-e]').forEach(l=>{const e=l.dataset.e,hot=edges.includes(e);l.classList.toggle('hot',hot);l.classList.toggle('bad',hot&&e.endsWith('r'))});
+   const [x,y]=svg.querySelector(`.st[data-s="${cur}"]`).dataset.t.split(','),tok=svg.querySelector('.tok');
+   tok.style.transform=`translate(${x}px,${y}px)`;tok.classList.toggle('bad',cur==='r')}}
+ function row(k){const t=T[k],li=document.createElement('li');if(t.to==='r')li.className='bad';
+  li.innerHTML=`<span class="av">${t.a[0]}</span><span><b>${t.a}</b> ${t.v}</span><span class="ft">${t.f} <em>→</em> ${t.t}</span>`;log.appendChild(li)}
+ function reset(){log.textContent='';say.textContent='Alice drafts a request and adds a line item.';paint(['d'],'d',[])}
+ function apply(p,i){const seen=['d'],edges=[];
+  for(const k of p.slice(0,i+1)){seen.push(T[k].to);edges.push(k)}
+  paint(seen,T[p[i]].to,edges);say.textContent=T[p[i]].msg;row(p[i])}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){reset();PATHS[0].forEach((_,i)=>apply(PATHS[0],i));return}
+ (async()=>{for(let n=0;;n++){const p=PATHS[n%PATHS.length];reset();await wait(1600);
+  for(let i=0;i<p.length;i++){apply(p,i);await wait(1700)}await wait(1400)}})();
+})();
+</script>
 </body></html>
