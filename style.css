@@ -265,3 +265,8 @@ footer.site a:hover{color:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* cursor */
+html{cursor:url(cursor.svg) 4 3,auto}
+a,button,summary,label,[role=button],details.more summary,.toggle{cursor:url(cursor-link.svg) 16 16,pointer}
+input,textarea,[contenteditable]{cursor:text}
